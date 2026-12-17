@@ -11,7 +11,7 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"], .stApp {font-family:'Inter',sans-serif; color:#14110f;}
-.stApp {background:radial-gradient(900px 600px at 90% -5%, #ffe2cd, transparent 60%), radial-gradient(700px 500px at 0% 100%, #ffffff, transparent 70%), #f7f1ec;}
+.stApp {background:radial-gradient(900px 600px at 90% -5%, #d6e6ff, transparent 60%), radial-gradient(700px 500px at 0% 100%, #ffffff, transparent 70%), #eef3fb;}
 footer, #MainMenu, [data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stDeployButton"], [data-testid="stHeaderActionElements"] {display:none !important;}
 [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {display:flex !important; visibility:visible !important; opacity:1 !important; z-index:999999;}
 @media (min-width:769px){ [data-testid="stSidebarCollapseButton"] {display:none !important;} }
@@ -20,71 +20,71 @@ header {background:transparent;}
 @keyframes up {from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes bob {0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes grow {from{transform:scaleY(.05)}to{transform:scaleY(1)}}
-.clay {position:relative;border-radius:26px;padding:22px 26px;margin:7px 0;background:#fff;border:1px solid #f0e6dc;box-shadow:0 10px 30px rgba(120,80,40,.08);
+.clay {position:relative;border-radius:26px;padding:22px 26px;margin:7px 0;background:#fff;border:1px solid #dde6f3;box-shadow:0 10px 30px rgba(40,70,130,.08);
  animation:up .8s cubic-bezier(.2,.9,.3,1) both; transition:transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .45s, border-color .45s;}
-.clay:hover {transform:translateY(-8px) scale(1.02);border-color:#ff6a1a;box-shadow:0 24px 50px rgba(255,106,26,.22);}
+.clay:hover {transform:translateY(-8px) scale(1.02);border-color:#2563eb;box-shadow:0 24px 50px rgba(37,99,235,.22);}
 .c0{background:linear-gradient(145deg,#fff6e0,#fff)} .c1{background:linear-gradient(145deg,#e9f5ff,#fff)}
-.c2{background:linear-gradient(145deg,#ffe9e2,#fff)} .c3{background:linear-gradient(145deg,#fff0e4,#fff)}
+.c2{background:linear-gradient(145deg,#ffe9e2,#fff)} .c3{background:linear-gradient(145deg,#e4eeff,#fff)}
 .c4{background:linear-gradient(145deg,#e6f8ec,#fff)}
 .eyebrow {color:#8a7f76;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;} .lbl {color:#7a6f66;font-size:.92rem;}
 h1.hero {font-size:4rem;font-weight:800;line-height:1.02;margin:14px 0;color:#14110f;letter-spacing:-.03em;animation:up .9s both;}
-h1.hero span {color:#ff6a1a;}
-.college {font-size:1.5rem;font-weight:800;text-align:center;} .year {text-align:center;font-weight:700;color:#ff6a1a;}
+h1.hero span {color:#2563eb;}
+.college {font-size:1.5rem;font-weight:800;text-align:center;} .year {text-align:center;font-weight:700;color:#2563eb;}
 .stat {font-size:2.2rem;font-weight:800;color:#14110f;line-height:1.1;}
-.stats {display:flex;margin-top:26px;} .stats div {padding:0 26px;border-left:1px solid #d9cdc2;} .stats div:first-child {padding-left:0;border:0;}
+.stats {display:flex;margin-top:26px;} .stats div {padding:0 26px;border-left:1px solid #ccd6e6;} .stats div:first-child {padding-left:0;border:0;}
 .stats b {font-size:1.5rem;font-weight:800;display:block;}
 .tile {width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:#fff;
- background:linear-gradient(135deg,#ff8a3d,#ff5a0a);margin-bottom:12px;box-shadow:0 8px 20px rgba(255,106,26,.4);}
+ background:linear-gradient(135deg,#60a5fa,#1d4ed8);margin-bottom:12px;box-shadow:0 8px 20px rgba(37,99,235,.4);}
 .name {font-size:1.05rem;font-weight:700;}
 .bars {display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px;}
-.bar {flex:1;border-radius:8px;background:linear-gradient(180deg,#ff8a3d,#ff5a0a);transform-origin:bottom;animation:grow 1.1s cubic-bezier(.2,.9,.3,1) both;}
+.bar {flex:1;border-radius:8px;background:linear-gradient(180deg,#60a5fa,#1d4ed8);transform-origin:bottom;animation:grow 1.1s cubic-bezier(.2,.9,.3,1) both;}
 .sw {display:inline-block;width:42px;height:42px;border-radius:14px;margin:8px 8px 0 0;transition:transform .3s;border:1px solid #eee;} .sw:hover {transform:translateY(-6px) rotate(-6deg);}
 .dot {display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle;}
-.art {animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(120,70,30,.25));}
-section[data-testid="stSidebar"] {background:linear-gradient(180deg,#ffffff 0%,#fff1e6 100%);border-right:1px solid #f0e6dc;}
-.brand {font-size:1.5rem;font-weight:800;margin:6px 0 24px 6px;letter-spacing:-.03em;} .brand span {color:#ff6a1a;}
+.art {animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(30,60,120,.25));}
+section[data-testid="stSidebar"] {background:linear-gradient(180deg,#ffffff 0%,#eaf2ff 100%);border-right:1px solid #dde6f3;}
+.brand {font-size:1.5rem;font-weight:800;margin:6px 0 24px 6px;letter-spacing:-.03em;} .brand span {color:#2563eb;}
 section[data-testid="stSidebar"] div[role="radiogroup"] {gap:6px;}
 section[data-testid="stSidebar"] div[role="radiogroup"] label {width:100%;padding:11px 18px;border-radius:999px;transition:background .3s, transform .3s;cursor:pointer;}
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {background:#ffe3cf;transform:translateX(6px);}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {background:#dbe8ff;transform:translateX(6px);}
 section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {display:none;}
 section[data-testid="stSidebar"] div[role="radiogroup"] label p {font-weight:500;}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {background:#14110f;}
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p {color:#fff;font-weight:700;}
 .stButton>button {border:0;border-radius:999px;padding:.55rem 1.6rem;color:#fff;font-weight:600;background:#14110f;transition:transform .3s, box-shadow .3s;}
 .stButton>button:hover {transform:translateY(-3px) scale(1.04);color:#fff;box-shadow:0 12px 26px rgba(20,17,15,.3);}
-[data-testid="stForm"] {background:#fff;border-radius:999px;padding:8px 12px;border:1px solid #f0e6dc;box-shadow:0 14px 34px rgba(120,80,40,.12);}
+[data-testid="stForm"] {background:#fff;border-radius:999px;padding:8px 12px;border:1px solid #dde6f3;box-shadow:0 14px 34px rgba(40,70,130,.12);}
 [data-testid="stForm"] div[data-baseweb="select"]>div {background:transparent;border:0;box-shadow:none;}
-[data-testid="stForm"] button {width:48px;height:48px;padding:0;border-radius:50%;background:#ff6a1a;font-size:1.3rem;box-shadow:0 10px 22px rgba(255,106,26,.45);}
+[data-testid="stForm"] button {width:48px;height:48px;padding:0;border-radius:50%;background:#2563eb;font-size:1.3rem;box-shadow:0 10px 22px rgba(37,99,235,.45);}
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown("""
 <style>
-.stApp {background:radial-gradient(900px 620px at 85% 8%, #ffe7d6, transparent 60%), radial-gradient(700px 500px at 0% 100%, #fff, transparent 70%), linear-gradient(120deg,#fbf6f2,#f4eae2 55%,#fbf7f4) !important;}
+.stApp {background:radial-gradient(900px 620px at 85% 8%, #dbe8ff, transparent 60%), radial-gradient(700px 500px at 0% 100%, #fff, transparent 70%), linear-gradient(120deg,#f3f7fd,#e6edf8 55%,#f5f8fd) !important;}
 .stApp::before {content:"";position:fixed;inset:-30%;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 49%,transparent 57%);animation:sweep 16s ease-in-out infinite;}
 @keyframes sweep {0%,100%{transform:translateX(-12%)}50%{transform:translateX(14%)}}
 .block-container {position:relative;z-index:1;}
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] {display:none !important;}
 @keyframes rise {from{opacity:0;transform:translateY(38px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 /* floating pill navigation */
-.st-key-nav {position:sticky;top:12px;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:999px;padding:8px 14px 8px 28px;box-shadow:0 16px 44px rgba(120,80,40,.14);animation:rise .8s both;}
-.nav-brand {font-weight:800;font-size:1.45rem;letter-spacing:-.04em;} .nav-brand span {color:#ff6a1a;}
+.st-key-nav {position:sticky;top:12px;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:999px;padding:8px 14px 8px 28px;box-shadow:0 16px 44px rgba(40,70,130,.14);animation:rise .8s both;}
+.nav-brand {font-weight:800;font-size:1.45rem;letter-spacing:-.04em;} .nav-brand span {color:#2563eb;}
 .st-key-nav div[role="radiogroup"] {justify-content:center;gap:4px;flex-wrap:wrap;}
 .st-key-nav div[role="radiogroup"] label {padding:6px 14px;border-radius:999px;cursor:pointer;position:relative;transition:transform .3s;}
 .st-key-nav div[role="radiogroup"] label:hover {transform:translateY(-2px);}
 .st-key-nav div[role="radiogroup"] label > div:first-child {display:none;}
 .st-key-nav div[role="radiogroup"] label p {font-size:.9rem;font-weight:500;}
-.st-key-nav div[role="radiogroup"] label::after {content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;border-radius:3px;background:#ff6a1a;transition:width .35s,left .35s;}
+.st-key-nav div[role="radiogroup"] label::after {content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;border-radius:3px;background:#2563eb;transition:width .35s,left .35s;}
 .st-key-nav div[role="radiogroup"] label:hover::after, .st-key-nav div[role="radiogroup"] label:has(input:checked)::after {width:22px;left:calc(50% - 11px);}
 .st-key-nav div[role="radiogroup"] label:has(input:checked) p {font-weight:700;}
 .st-key-gs {display:flex;justify-content:flex-end;}
 .st-key-gs button {background:#000 !important;padding:.55rem 1.5rem !important;}
-.st-key-gs button p::after {content:"→";color:#ff6a1a;font-weight:800;margin-left:10px;display:inline-block;transition:transform .35s;}
+.st-key-gs button p::after {content:"→";color:#2563eb;font-weight:800;margin-left:10px;display:inline-block;transition:transform .35s;}
 .st-key-gs button:hover p::after {transform:translateX(6px);}
 /* hero */
 h1.hero {font-size:clamp(2.8rem,6vw,4.7rem);line-height:1;margin:16px 0 18px;}
 h1.hero .ln {display:inline-block;animation:rise .9s cubic-bezier(.2,.9,.3,1) both;}
-h1.hero .o {color:#ff6a1a;}
+h1.hero .o {color:#2563eb;}
 .eyebrow {animation:rise .8s .05s both;} .lead {animation:rise 1s .55s both;}
 .stats {animation:rise 1s .9s both;}
 .clay {animation-fill-mode:backwards;}
@@ -92,116 +92,6 @@ h1.hero .o {color:#ff6a1a;}
 @media (prefers-reduced-motion: reduce){ *{animation-duration:.01s !important;transition-duration:.01s !important;} }
 </style>
 """, unsafe_allow_html=True)
-
-
-# ───────────────────────── Aurora night theme (overrides the styles above) ─────────────────────────
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
-@property --ang {syntax:'<angle>'; inherits:false; initial-value:0deg;}
-:root {--ink:#f5f2ff; --mute:#a9a1c7; --o:#ff7a1a; --pk:#ff2e88; --vi:#8b5cf6; --cy:#22d3ee; --lime:#b6ff3b;}
-
-/* ---- base + living background ---- */
-html, body, [class*="css"], .stApp {color:var(--ink) !important;}
-.stApp {background:#07060d !important;}
-.stApp::before {content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(36px);
- background:
-  radial-gradient(38% 34% at 14% 18%, rgba(255,106,26,.42), transparent 70%),
-  radial-gradient(34% 40% at 86% 14%, rgba(139,92,246,.46), transparent 70%),
-  radial-gradient(40% 38% at 72% 88%, rgba(255,46,136,.34), transparent 70%),
-  radial-gradient(30% 30% at 18% 92%, rgba(34,211,238,.26), transparent 70%) !important;
- animation:aurora 24s ease-in-out infinite alternate !important;}
-@keyframes aurora {0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)} 50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.12)} 100%{transform:translate3d(5%,-2%,0) rotate(-6deg) scale(1.2)}}
-/* cursor spotlight + film grain */
-.stApp::after {content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
- background:
-  radial-gradient(520px circle at var(--mx,72%) var(--my,18%), rgba(255,150,70,.16), transparent 62%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");}
-header {background:transparent !important;}
-.block-container {max-width:1200px;}
-
-/* ---- type ---- */
-h1.hero, .nav-brand, .stat, .stats b, .college, .name, .stMarkdown h2, .stMarkdown h4 {font-family:'Space Grotesk','Inter',sans-serif;}
-h1.hero {color:#fff;letter-spacing:-.045em;filter:drop-shadow(0 0 36px rgba(255,70,120,.28));}
-h1.hero .o {background:linear-gradient(90deg,#ff7a1a,#ff2e88,#8b5cf6,#22d3ee,#ff7a1a);background-size:300% 100%;
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
- animation:rise .9s cubic-bezier(.2,.9,.3,1) both, flow 7s linear infinite;}
-@keyframes flow {to{background-position:300% 0}}
-.eyebrow {color:var(--cy) !important;}
-.lbl, .lead {color:var(--mute) !important;}
-.live {display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;background:var(--cy);animation:ping 1.8s infinite;}
-@keyframes ping {0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)} 100%{box-shadow:0 0 0 14px rgba(34,211,238,0)}}
-.stMarkdown h2 {background:linear-gradient(90deg,#fff 10%,#ffc29a 55%,#ff7fbd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.stMarkdown h4 {color:#fff;}
-.stats div {border-color:rgba(255,255,255,.16) !important;}
-.stats b, .stat {background:linear-gradient(120deg,#fff,#ffb27a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.year {color:var(--lime) !important;}
-
-/* ---- floating glass nav ---- */
-.st-key-nav {background:rgba(16,12,30,.62) !important;border:1px solid rgba(255,255,255,.12) !important;
- box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 50px rgba(139,92,246,.18), inset 0 1px 0 rgba(255,255,255,.1) !important;}
-.nav-brand {color:#fff;} .nav-brand span {background:linear-gradient(135deg,#ff7a1a,#ff2e88);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.st-key-nav div[role="radiogroup"] label {padding:7px 18px;}
-.st-key-nav div[role="radiogroup"] label::after {display:none;}
-.st-key-nav div[role="radiogroup"] label p {color:var(--mute);transition:color .3s;}
-.st-key-nav div[role="radiogroup"] label:hover p {color:#fff;}
-.st-key-nav div[role="radiogroup"] label:has(input:checked) {background:linear-gradient(135deg,#ff7a1a,#ff2e88 70%,#8b5cf6);box-shadow:0 8px 26px rgba(255,46,136,.5);}
-.st-key-nav div[role="radiogroup"] label:has(input:checked) p {color:#fff;}
-
-/* ---- glass cards with a spinning light-edge on hover ---- */
-.clay {background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02)) !important;border:1px solid rgba(255,255,255,.1) !important;
- backdrop-filter:blur(16px);color:var(--ink);overflow:hidden;box-shadow:0 22px 56px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1);}
-.clay::before {content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;opacity:0;transition:opacity .4s;
- background:conic-gradient(from var(--ang),transparent 0 55%,#ff7a1a,#ff2e88,#8b5cf6,#22d3ee,transparent);
- -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.5s linear infinite;}
-@keyframes spin {to{--ang:360deg}}
-.clay:hover {border-color:transparent !important;box-shadow:0 30px 80px rgba(255,70,120,.25), 0 0 0 1px rgba(255,140,80,.25) !important;}
-.clay:hover::before {opacity:1;}
-.clay.c0 {background:radial-gradient(120% 100% at 0% 0%,rgba(255,176,32,.30),transparent 62%),rgba(255,255,255,.04) !important;}
-.clay.c1 {background:radial-gradient(120% 100% at 0% 0%,rgba(34,211,238,.28),transparent 62%),rgba(255,255,255,.04) !important;}
-.clay.c2 {background:radial-gradient(120% 100% at 0% 0%,rgba(255,46,136,.30),transparent 62%),rgba(255,255,255,.04) !important;}
-.clay.c3 {background:radial-gradient(120% 100% at 0% 0%,rgba(255,122,26,.30),transparent 62%),rgba(255,255,255,.04) !important;}
-.clay.c4 {background:radial-gradient(120% 100% at 0% 0%,rgba(182,255,59,.22),transparent 62%),rgba(255,255,255,.04) !important;}
-.tile {background:linear-gradient(135deg,#ff7a1a,#ff2e88 60%,#8b5cf6);box-shadow:0 10px 28px rgba(255,46,136,.5);}
-.bar {background:linear-gradient(180deg,#22d3ee,#8b5cf6 40%,#ff2e88 72%,#ff7a1a);box-shadow:0 0 18px rgba(139,92,246,.45);}
-.sw {border-color:rgba(255,255,255,.25);box-shadow:0 8px 20px rgba(0,0,0,.4);}
-
-/* ---- buttons + quick-route form ---- */
-.stButton>button, .st-key-gs button {background:linear-gradient(120deg,#ff7a1a,#ff2e88 55%,#8b5cf6) !important;background-size:200% 200% !important;
- animation:flowbg 6s ease infinite;color:#fff !important;box-shadow:0 12px 34px rgba(255,46,136,.4);}
-@keyframes flowbg {0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}}
-.stButton>button:hover {box-shadow:0 18px 44px rgba(255,46,136,.65);}
-.st-key-gs button p::after {color:#fff;}
-[data-testid="stForm"] {background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.14) !important;backdrop-filter:blur(14px);
- box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 50px rgba(255,106,26,.16);}
-[data-testid="stForm"] button {background:linear-gradient(135deg,#ff7a1a,#ff2e88) !important;box-shadow:0 10px 26px rgba(255,46,136,.55) !important;}
-[data-testid="stExpander"] {background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;}
-
-/* ---- marquee ---- */
-.ticker {overflow:hidden;white-space:nowrap;margin:34px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
-.ticker .t {display:inline-flex;animation:marq 34s linear infinite;}
-.ticker:hover .t {animation-play-state:paused;}
-.ticker span {font:700 2.6rem/1.2 'Space Grotesk','Inter',sans-serif;letter-spacing:-.03em;padding-right:34px;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.38);}
-.ticker span.f {-webkit-text-stroke:0;background:linear-gradient(90deg,#ff7a1a,#ff2e88,#8b5cf6);-webkit-background-clip:text;background-clip:text;}
-@keyframes marq {to{transform:translateX(-50%)}}
-
-/* ---- embeds: 3D scene glow, map frame, hidden helper iframe ---- */
-iframe[height="640"] {filter:drop-shadow(0 0 70px rgba(255,90,60,.38));}
-iframe[title*="folium"] {border-radius:26px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55), 0 0 70px rgba(139,92,246,.25);}
-[data-testid="stElementContainer"]:has(iframe[height="0"]) {position:absolute;height:0;overflow:hidden;margin:0;}
-@media (max-width:768px){ .ticker span{font-size:1.7rem} }
-@media (prefers-reduced-motion: reduce){ .stApp::before,.ticker .t,.clay::before,h1.hero .o{animation:none !important} }
-</style>
-""", unsafe_allow_html=True)
-
-TICKER = ('<div class="ticker"><div class="t">' + ('<span>Live traffic routing</span><span class="f">✦</span>'
-          '<span>Multi-drop planner</span><span class="f">✦</span><span>Damage-proof QR</span><span class="f">✦</span>'
-          '<span class="f">Haversine · 2-opt · Levenshtein</span><span>✦</span>') * 2 + '</div></div>')
-
-SPOT_JS = """<script>
-try{var p=window.parent; if(!p.__sdSpot){p.__sdSpot=1; p.addEventListener('pointermove',function(e){
- var d=p.document.documentElement; d.style.setProperty('--mx',e.clientX+'px'); d.style.setProperty('--my',e.clientY+'px');},{passive:true});}}catch(e){}
-</script>"""
 
 def card(html, cls="white", delay=0):
     st.markdown(f'<div class="clay {cls}" style="animation-delay:{delay}s">{html}</div>', unsafe_allow_html=True)
@@ -323,18 +213,18 @@ COL = lambda c: "#ef4444" if c > 0.6 else ("#f5b301" if c > 0.3 else "#22c55e")
 
 # ───────────────────────── Pages ─────────────────────────
 ART = """<svg class="art" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
-<polygon points="20,310 260,410 505,290 270,190" fill="#fff" stroke="#efe5db"/>
+<polygon points="20,310 260,410 505,290 270,190" fill="#fff" stroke="#dbe4f2"/>
 <polygon points="95,300 270,372 470,276 300,206" fill="#37302b"/>
-<polyline points="95,300 270,372 470,276" fill="none" stroke="#ff7a1a" stroke-width="4"/>
-<polygon points="300,70 405,18 405,140 300,195" fill="#ff7a1a"/>
+<polyline points="95,300 270,372 470,276" fill="none" stroke="#3b82f6" stroke-width="4"/>
+<polygon points="300,70 405,18 405,140 300,195" fill="#3b82f6"/>
 <polygon points="115,120 115,250 235,308 235,178" fill="#fff"/>
 <polygon points="235,178 235,308 360,246 360,116" fill="#efe9e3"/>
 <polygon points="115,120 235,178 360,116 240,58" fill="#fbf9f6"/>
-<polygon points="140,190 140,252 190,276 190,214" fill="#ff7a1a"/>
-<text transform="translate(249,211) skewY(-26.5)" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#14110f">Smart<tspan fill="#ff6a1a"> Delivery</tspan></text>
+<polygon points="140,190 140,252 190,276 190,214" fill="#3b82f6"/>
+<text transform="translate(249,211) skewY(-26.5)" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#14110f">Smart<tspan fill="#2563eb"> Delivery</tspan></text>
 <polygon points="150,236 150,262 175,274 175,248" fill="#d9a566"/><polygon points="150,236 175,248 200,236 175,224" fill="#ecc189"/>
 <polygon points="320,286 320,330 395,364 395,320" fill="#fff"/><polygon points="395,320 395,364 440,342 440,298" fill="#f1ece6"/>
-<polygon points="320,286 395,320 440,298 365,264" fill="#fff"/><polygon points="395,322 440,300 440,314 395,336" fill="#ff7a1a"/>
+<polygon points="320,286 395,320 440,298 365,264" fill="#fff"/><polygon points="395,322 440,300 440,314 395,336" fill="#3b82f6"/>
 <polygon points="400,326 436,308 436,330 400,348" fill="#2a2523"/>
 <circle cx="345" cy="338" r="10" fill="#14110f"/><circle cx="420" cy="354" r="10" fill="#14110f"/>
 <polygon points="400,330 400,370 440,390 440,350" fill="#d9a566"/><polygon points="440,350 440,390 478,372 478,332" fill="#c4914f"/><polygon points="400,330 440,350 478,332 438,312" fill="#ecc189"/>
@@ -358,11 +248,11 @@ function startScene(THREE, canvas, opts){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1.3, 0.1, 150), root = new THREE.Group(); scene.add(root);
-  scene.add(new THREE.HemisphereLight(0xfff4ea, 0xd9c3b0, 0.95));
-  var sun = new THREE.DirectionalLight(0xfff0e0, 0.95); sun.position.set(-8, 12, 5); sun.castShadow = true;
+  scene.add(new THREE.HemisphereLight(0xeaf2ff, 0xb0c3d9, 0.95));
+  var sun = new THREE.DirectionalLight(0xeef4ff, 0.95); sun.position.set(-8, 12, 5); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -14; sun.shadow.camera.right = 14; sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 45; sun.shadow.bias = -0.0004; sun.shadow.radius = 4; scene.add(sun);
-  var spill = new THREE.PointLight(0xff7a2f, 0.9, 7); spill.position.set(-1.4, 1.4, 1.6); scene.add(spill);
+  var spill = new THREE.PointLight(0x3b82f6, 0.9, 7); spill.position.set(-1.4, 1.4, 1.6); scene.add(spill);
 
   function M(c, o){ var p = {color: c, roughness: 0.55, metalness: 0.02}; if (o) for (var k in o) p[k] = o[k]; return new THREE.MeshStandardMaterial(p); }
   function put(m, x, y, z, par){ m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; (par || root).add(m); return m; }
@@ -378,18 +268,18 @@ function startScene(THREE, canvas, opts){
   function tex(w, h, fn){ var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); fn(g, w, h); var t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; }
   function decal(w, h, t, x, y, z, ry, par){ var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: t, transparent: true})); m.position.set(x, y, z); m.rotation.y = ry || 0; (par || root).add(m); return m; }
   var FONT = 'Inter, Helvetica, Arial, sans-serif';
-  function logo(color){ return tex(512, 256, function(g, w, h){ g.fillStyle = color; g.font = '800 150px ' + FONT; g.textBaseline = 'middle'; g.fillText('smart', 24, 128); var m = g.measureText ? g.measureText('smart').width : 360; g.fillStyle = '#ff6a1a'; g.beginPath(); g.arc(24 + m + 26, 168, 18, 0, 6.3); g.fill(); }); }
+  function logo(color){ return tex(512, 256, function(g, w, h){ g.fillStyle = color; g.font = '800 150px ' + FONT; g.textBaseline = 'middle'; g.fillText('smart', 24, 128); var m = g.measureText ? g.measureText('smart').width : 360; g.fillStyle = '#2563eb'; g.beginPath(); g.arc(24 + m + 26, 168, 18, 0, 6.3); g.fill(); }); }
   function words(lines, color, size, align){ return tex(512, 256, function(g, w, h){ g.fillStyle = color; g.font = '500 ' + size + 'px ' + FONT; g.textAlign = align || 'left'; g.textBaseline = 'middle';
     lines.forEach(function(l, i){ g.fillText(l, align === 'center' ? w / 2 : 30, h / 2 + (i - (lines.length - 1) / 2) * size * 1.3); }); }); }
   function stripes(vertical){ var t = tex(64, 64, function(g, w, h){ g.fillStyle = '#3b3e44'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2c30'; if (vertical) g.fillRect(0, 0, 10, h); else g.fillRect(0, 0, w, 10); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
   function ease(x){ x = Math.max(0, Math.min(1, x)); var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
 
-  var WH = M(0xf7f4f0), OR = M(0xff7a2f, {emissive: 0xff5a1f, emissiveIntensity: 0.55}), pops = [];
+  var WH = M(0xf7f4f0), OR = M(0x3b82f6, {emissive: 0x1d4ed8, emissiveIntensity: 0.55}), pops = [];
   function pop(o, delay, y){ o.userData.pd = delay; o.userData.py = !!y; pops.push(o); o.scale.set(y ? 1 : 0.001, 0.001, y ? 1 : 0.001); return o; }
 
   // platform
-  var slab = rbox(15, 12, 0.5, 0.9, 0.12, M(0xfaf7f4)); slab.rotation.x = -Math.PI / 2; put(slab, 1, -0.25, 0.3); slab.castShadow = false;
-  var slab2 = rbox(15.6, 12.6, 0.4, 1, 0.1, M(0xe9e2db)); slab2.rotation.x = -Math.PI / 2; put(slab2, 1, -0.7, 0.3);
+  var slab = rbox(15, 12, 0.5, 0.9, 0.12, M(0xf4f7fa)); slab.rotation.x = -Math.PI / 2; put(slab, 1, -0.25, 0.3); slab.castShadow = false;
+  var slab2 = rbox(15.6, 12.6, 0.4, 1, 0.1, M(0xdbe2e9)); slab2.rotation.x = -Math.PI / 2; put(slab2, 1, -0.7, 0.3);
   box(15.05, 0.06, 0.06, OR, 1, -0.12, 6.33); box(0.06, 0.06, 12.05, OR, 8.53, -0.12, 0.3);
 
   // warehouse
@@ -400,7 +290,7 @@ function startScene(THREE, canvas, opts){
   decal(2.0, 1.0, words(['Moves', 'What', 'Matters'], '#8d8b88', 40), 2.72, 1.9, 0.5, Math.PI / 2, wh);
   var frame = rbox(2.2, 2.55, 0.5, 0.2, 0.06, M(0xffffff)); put(frame, 0.8, 1.27, 1.82, wh);
   var door = box(1.8, 2.2, 0.2, OR, 0.8, 1.15, 2.05, wh);
-  for (var i = 0; i < 7; i++) box(1.8, 0.035, 0.06, M(0xd9531a), 0.8, 0.35 + i * 0.3, 2.17, wh);
+  for (var i = 0; i < 7; i++) box(1.8, 0.035, 0.06, M(0x1e4fc2), 0.8, 0.35 + i * 0.3, 2.17, wh);
   box(0.62, 0.5, 0.56, M(0xc9985a), 0.35, 0.28, 2.0, wh); box(0.55, 0.45, 0.5, M(0xd8a96a), 1.15, 0.26, 2.05, wh);
 
   // orange tall panel
@@ -418,7 +308,7 @@ function startScene(THREE, canvas, opts){
   var pB = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 0.96), new THREE.MeshStandardMaterial({map: tB, roughness: 0.8})); pB.rotation.x = -Math.PI / 2; pB.position.set(1.55, 0.305, 3.2); pB.receiveShadow = true; root.add(pB);
   var ag = new THREE.Shape(); ag.moveTo(0, 0.16); ag.lineTo(0.2, 0.16); ag.lineTo(0.2, 0.3); ag.lineTo(0.46, 0); ag.lineTo(0.2, -0.3); ag.lineTo(0.2, -0.16); ag.lineTo(0, -0.16); ag.lineTo(0, 0.16);
   var arrows = [];
-  for (var a = 0; a < 3; a++){ var ar = new THREE.Mesh(new THREE.ExtrudeGeometry(ag, {depth: 0.04, bevelEnabled: false}), new THREE.MeshBasicMaterial({color: 0xff7a2f, transparent: true})); ar.geometry.rotateX(-Math.PI / 2); ar.rotation.y = -Math.PI / 2; ar.position.set(-1.4, 0.34, 0.9 + a * 0.8); root.add(ar); arrows.push(ar); }
+  for (var a = 0; a < 3; a++){ var ar = new THREE.Mesh(new THREE.ExtrudeGeometry(ag, {depth: 0.04, bevelEnabled: false}), new THREE.MeshBasicMaterial({color: 0x3b82f6, transparent: true})); ar.geometry.rotateX(-Math.PI / 2); ar.rotation.y = -Math.PI / 2; ar.position.set(-1.4, 0.34, 0.9 + a * 0.8); root.add(ar); arrows.push(ar); }
 
   // parcels riding the belt
   var PATH = [[-1.4, 0.35], [-1.4, 3.2], [4.2, 3.2]], SEG = [2.85, 5.6], LEN = 8.45, parcels = [], cols = [0xc9985a, 0xd8a96a, 0xbf8f50];
@@ -441,7 +331,7 @@ function startScene(THREE, canvas, opts){
     var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.32, 14), M(0xf0f0f0)); hub.rotation.x = Math.PI / 2; hub.position.copy(w.position); van.add(hub); wheels.push(w, hub); });
   var glowT = tex(64, 64, function(g){ var r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,240,200,1)'); r.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
   [0.4, -0.4].forEach(function(z){ var s = new THREE.Sprite(new THREE.SpriteMaterial({map: glowT, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false})); s.scale.set(1.1, 1.1, 1); s.position.set(1.85, 0.75, z); van.add(s); box(0.05, 0.16, 0.26, M(0xffffff, {emissive: 0xffffff, emissiveIntensity: 1}), 1.76, 0.75, z, van); });
-  var ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.35, 40), new THREE.MeshBasicMaterial({color: 0xff7a2f, transparent: true, opacity: 0, side: THREE.DoubleSide})); ring.rotation.x = -Math.PI / 2; ring.position.set(5.65, 0.03, 3.2); root.add(ring);
+  var ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.35, 40), new THREE.MeshBasicMaterial({color: 0x3b82f6, transparent: true, opacity: 0, side: THREE.DoubleSide})); ring.rotation.x = -Math.PI / 2; ring.position.set(5.65, 0.03, 3.2); root.add(ring);
 
   // trees in planters
   var trees = [], gr = [0x5f9f4a, 0x4f9142, 0x6fae56];
@@ -460,7 +350,7 @@ function startScene(THREE, canvas, opts){
 
   // "More Than Delivery" slab
   var ms = rbox(4.6, 2.0, 0.4, 0.3, 0.1, WH); ms.rotation.x = -Math.PI / 2; put(ms, -2.4, 0.2, 5.0); pop(ms, 1.4);
-  var mt = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.2), new THREE.MeshBasicMaterial({map: tex(512, 170, function(g){ g.fillStyle = '#8d8b88'; g.font = '500 54px ' + FONT; g.textBaseline = 'middle'; g.fillText('More Than Delivery', 14, 70); g.fillStyle = '#ff6a1a'; g.fillRect(16, 128, 56, 7); }), transparent: true}));
+  var mt = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.2), new THREE.MeshBasicMaterial({map: tex(512, 170, function(g){ g.fillStyle = '#8d8b88'; g.font = '500 54px ' + FONT; g.textBaseline = 'middle'; g.fillText('More Than Delivery', 14, 70); g.fillStyle = '#2563eb'; g.fillRect(16, 128, 56, 7); }), transparent: true}));
   mt.rotation.x = -Math.PI / 2; mt.rotation.z = 0.0; mt.position.set(-2.4, 0.43, 5.0); root.add(mt);
 
   // dust motes
@@ -521,7 +411,7 @@ def home():
         st.session_state.page = "Live Traffic"
     l, r = st.columns([1, 1.3])
     with l:
-        st.markdown('<div class="eyebrow" style="margin-top:34px"><i class="live"></i>Delivering a brighter tomorrow</div>'
+        st.markdown('<div class="eyebrow" style="margin-top:34px">Delivering a brighter tomorrow</div>'
                     '<h1 class="hero"><span class="ln" style="animation-delay:.15s">Send</span><br><span class="ln" style="animation-delay:.3s">Anything.</span><br><span class="ln o" style="animation-delay:.45s">Anywhere.</span></h1>'
                     '<p class="lbl lead" style="font-size:1.05rem;max-width:430px">Fast, reliable and smart delivery - live traffic routing, multi-drop planning and damage-proof QR scanning, all powered by maths.</p>', unsafe_allow_html=True)
         with st.form("quick"):
@@ -532,7 +422,6 @@ def home():
         st.markdown('<div class="stats"><div><b>5</b><span class="lbl">Team members</span></div><div><b>3</b><span class="lbl">Smart modules</span></div><div><b>24/7</b><span class="lbl">Live routing</span></div></div>', unsafe_allow_html=True)
     with r:
         embed(SCENE_HTML, 640)
-    st.markdown(TICKER, unsafe_allow_html=True)
     x, y = st.columns(2)
     with x: card('<div class="college">BGS College of Engineering and Technology</div>', "c3")
     with y: card('<div class="year">🎓 1st Year</div>', "c4", .1)
@@ -547,7 +436,7 @@ def home():
         bars = "".join(f'<div class="bar" style="height:{int(rush(h)*100)}%;animation-delay:{.08*k}s"></div>' for k, h in enumerate(hrs))
         card(f'<div class="name">Rush-hour traffic model</div><div class="lbl">Congestion intensity, 6 AM to 10 PM</div><div class="bars">{bars}</div>', "white", .2)
     with r:
-        sw = "".join(f'<span class="sw" style="background:{c}"></span>' for c in ["#ff6a1a", "#14110f", "#22c55e", "#f5b301", "#38bdf8", "#ef4444"])
+        sw = "".join(f'<span class="sw" style="background:{c}"></span>' for c in ["#2563eb", "#14110f", "#22c55e", "#f5b301", "#38bdf8", "#ef4444"])
         card(f'<div class="name">Route colours</div><div class="lbl">Red · yellow · green on the map</div>{sw}', "white", .3)
 
 def traffic():
@@ -593,7 +482,6 @@ def traffic():
     span_lon, span_lat = max(max(lons) - min(lons), 1e-3), max(max(lats) - min(lats), 1e-3)
     zoom = min(math.log2(800 * 360 / (256 * span_lon)), math.log2(450 * 360 * math.cos(math.radians(ctr[0])) / (256 * span_lat)))
     m = folium.Map(location=ctr, zoom_start=max(3, min(16, int(zoom))), tiles=None)
-    folium.TileLayer("CartoDB dark_matter", name="Dark map").add_to(m)
     folium.TileLayer("OpenStreetMap", name="Street map").add_to(m)   # free, no API key
     folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                      attr="Esri, Maxar, Earthstar Geographics", name="Satellite").add_to(m)
@@ -707,6 +595,4 @@ with st.container(key="nav"):
     n2.radio("nav", ["Home", "Live Traffic", "QR Scanner"], key="page", horizontal=True, label_visibility="collapsed")
     n3.button("Ship Now", key="gs", on_click=_ship)
 page = st.session_state.page
-try: components.html(SPOT_JS, height=0)
-except Exception: pass
 {"Home": home, "Live Traffic": traffic, "QR Scanner": qr_tool}[page]()
