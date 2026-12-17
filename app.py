@@ -93,6 +93,73 @@ h1.hero .o {color:#2563eb;}
 </style>
 """, unsafe_allow_html=True)
 
+
+st.markdown("""
+<style>
+:root {--bl:#2563eb; --rd:#ef4444; --gn:#22c55e; --yl:#f5b301; --vi:#8b5cf6;}
+/* colourful page glow + rainbow strip on top */
+.stApp {background:
+ radial-gradient(700px 520px at 92% 2%, rgba(37,99,235,.26), transparent 62%),
+ radial-gradient(620px 460px at 2% 18%, rgba(239,68,68,.16), transparent 62%),
+ radial-gradient(640px 480px at 98% 98%, rgba(245,179,1,.22), transparent 62%),
+ radial-gradient(640px 480px at 0% 100%, rgba(34,197,94,.22), transparent 62%),
+ linear-gradient(120deg,#f3f7fd,#e9f0fa 55%,#f6f9fe) !important;}
+.stApp::after {content:"";position:fixed;left:0;right:0;top:0;height:5px;z-index:999;pointer-events:none;
+ background:linear-gradient(90deg,var(--bl),var(--rd),var(--yl),var(--gn),var(--bl));background-size:300% 100%;animation:strip 8s linear infinite;}
+@keyframes strip {to{background-position:300% 0}}
+
+/* hero headline: one colour per line */
+h1.hero .ln:nth-of-type(1) {color:var(--rd);}
+h1.hero .ln:nth-of-type(2) {color:#e8a200;}
+h1.hero .ln:nth-of-type(3), h1.hero .o {color:var(--bl);}
+.eyebrow {color:var(--gn) !important;font-weight:700;}
+.stats div:nth-child(1) b {color:var(--bl);} .stats div:nth-child(2) b {color:var(--rd);} .stats div:nth-child(3) b {color:var(--gn);}
+.stats div:nth-child(1) {border-color:var(--bl);} .stats div:nth-child(2) {border-color:var(--rd);} .stats div:nth-child(3) {border-color:var(--gn);}
+.stMarkdown h2 {background:linear-gradient(90deg,var(--bl),var(--vi) 40%,var(--rd) 75%,#e8a200);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;}
+.stMarkdown h4 {background:linear-gradient(90deg,var(--rd),#e8a200,var(--gn),var(--bl));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;font-weight:800;}
+
+/* nav tabs: every tab has its own colour */
+.st-key-nav {border:2px solid transparent !important;background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,var(--bl),var(--rd),var(--yl),var(--gn)) border-box !important;}
+.st-key-nav div[role="radiogroup"] label {padding:7px 20px;font-weight:700;}
+.st-key-nav div[role="radiogroup"] label:nth-child(1) {background:rgba(37,99,235,.12);} .st-key-nav div[role="radiogroup"] label:nth-child(1) p {color:var(--bl);}
+.st-key-nav div[role="radiogroup"] label:nth-child(2) {background:rgba(239,68,68,.12);} .st-key-nav div[role="radiogroup"] label:nth-child(2) p {color:var(--rd);}
+.st-key-nav div[role="radiogroup"] label:nth-child(3) {background:rgba(34,197,94,.14);} .st-key-nav div[role="radiogroup"] label:nth-child(3) p {color:#16a34a;}
+.st-key-nav div[role="radiogroup"] label::after {display:none;}
+.st-key-nav div[role="radiogroup"] label:has(input:checked) p {color:#fff !important;}
+.st-key-nav div[role="radiogroup"] label:nth-child(1):has(input:checked) {background:var(--bl);box-shadow:0 8px 20px rgba(37,99,235,.45);}
+.st-key-nav div[role="radiogroup"] label:nth-child(2):has(input:checked) {background:var(--rd);box-shadow:0 8px 20px rgba(239,68,68,.45);}
+.st-key-nav div[role="radiogroup"] label:nth-child(3):has(input:checked) {background:var(--gn);box-shadow:0 8px 20px rgba(34,197,94,.45);}
+.nav-brand span {color:var(--rd);}
+
+/* buttons */
+.stButton>button {background:linear-gradient(120deg,var(--bl),var(--gn)) !important;box-shadow:0 10px 24px rgba(37,99,235,.35);}
+.stButton>button:hover {box-shadow:0 16px 34px rgba(37,99,235,.5);}
+.st-key-gs button {background:linear-gradient(120deg,var(--bl),var(--vi) 50%,var(--rd)) !important;background-size:200% 100% !important;animation:flowbg 5s ease infinite;}
+.st-key-gs button p::after {color:#fff;}
+@keyframes flowbg {0%,100%{background-position:0 0} 50%{background-position:100% 0}}
+[data-testid="stForm"] button {background:linear-gradient(135deg,var(--bl),var(--vi)) !important;box-shadow:0 10px 22px rgba(37,99,235,.45) !important;}
+[data-testid="stForm"] {border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,var(--bl),var(--rd),var(--yl),var(--gn)) border-box !important;}
+
+/* cards: coloured top stripe + tinted background + coloured hover, per colour class */
+.clay {border-top-width:5px;border-top-style:solid;}
+.clay.c0 {background:linear-gradient(145deg,#fff1c2,#fff) !important;border-top-color:var(--yl);} .clay.c0:hover {border-color:var(--yl);box-shadow:0 24px 50px rgba(245,179,1,.35);}
+.clay.c1 {background:linear-gradient(145deg,#d4e4ff,#fff) !important;border-top-color:var(--bl);} .clay.c1:hover {border-color:var(--bl);box-shadow:0 24px 50px rgba(37,99,235,.3);}
+.clay.c2 {background:linear-gradient(145deg,#ffd9d9,#fff) !important;border-top-color:var(--rd);} .clay.c2:hover {border-color:var(--rd);box-shadow:0 24px 50px rgba(239,68,68,.3);}
+.clay.c3 {background:linear-gradient(145deg,#e6dcff,#fff) !important;border-top-color:var(--vi);} .clay.c3:hover {border-color:var(--vi);box-shadow:0 24px 50px rgba(139,92,246,.3);}
+.clay.c4 {background:linear-gradient(145deg,#cff5dc,#fff) !important;border-top-color:var(--gn);} .clay.c4:hover {border-color:var(--gn);box-shadow:0 24px 50px rgba(34,197,94,.3);}
+.clay.white {border-top-color:var(--bl);}
+.c0 .tile {background:linear-gradient(135deg,#ffd24a,#f5a300);box-shadow:0 8px 20px rgba(245,179,1,.5);}
+.c1 .tile {background:linear-gradient(135deg,#60a5fa,#1d4ed8);box-shadow:0 8px 20px rgba(37,99,235,.5);}
+.c2 .tile {background:linear-gradient(135deg,#ff7a7a,#dc2626);box-shadow:0 8px 20px rgba(239,68,68,.5);}
+.c3 .tile {background:linear-gradient(135deg,#a78bfa,#6d28d9);box-shadow:0 8px 20px rgba(139,92,246,.5);}
+.c4 .tile {background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 8px 20px rgba(34,197,94,.5);}
+.c0 .name {color:#a16207;} .c1 .name {color:#1d4ed8;} .c2 .name {color:#b91c1c;} .c3 .name {color:#6d28d9;} .c4 .name {color:#15803d;}
+.college {background:linear-gradient(90deg,var(--bl),var(--vi),var(--rd));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.year {color:#16a34a !important;}
+.sw:nth-child(odd) {box-shadow:0 8px 16px rgba(0,0,0,.14);}
+</style>
+""", unsafe_allow_html=True)
+
 def card(html, cls="white", delay=0):
     st.markdown(f'<div class="clay {cls}" style="animation-delay:{delay}s">{html}</div>', unsafe_allow_html=True)
 
@@ -274,13 +341,13 @@ function startScene(THREE, canvas, opts){
   function stripes(vertical){ var t = tex(64, 64, function(g, w, h){ g.fillStyle = '#3b3e44'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2c30'; if (vertical) g.fillRect(0, 0, 10, h); else g.fillRect(0, 0, w, 10); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
   function ease(x){ x = Math.max(0, Math.min(1, x)); var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
 
-  var WH = M(0xf7f4f0), OR = M(0x3b82f6, {emissive: 0x1d4ed8, emissiveIntensity: 0.55}), pops = [];
+  var WH = M(0xf7f4f0), OR = M(0x3b82f6, {emissive: 0x1d4ed8, emissiveIntensity: 0.55}), RD = M(0xef4444, {emissive: 0xb91c1c, emissiveIntensity: 0.45}), GR = M(0x22c55e, {emissive: 0x15803d, emissiveIntensity: 0.45}), YL = M(0xfacc15, {emissive: 0xca8a04, emissiveIntensity: 0.4}), pops = [];
   function pop(o, delay, y){ o.userData.pd = delay; o.userData.py = !!y; pops.push(o); o.scale.set(y ? 1 : 0.001, 0.001, y ? 1 : 0.001); return o; }
 
   // platform
   var slab = rbox(15, 12, 0.5, 0.9, 0.12, M(0xf4f7fa)); slab.rotation.x = -Math.PI / 2; put(slab, 1, -0.25, 0.3); slab.castShadow = false;
   var slab2 = rbox(15.6, 12.6, 0.4, 1, 0.1, M(0xdbe2e9)); slab2.rotation.x = -Math.PI / 2; put(slab2, 1, -0.7, 0.3);
-  box(15.05, 0.06, 0.06, OR, 1, -0.12, 6.33); box(0.06, 0.06, 12.05, OR, 8.53, -0.12, 0.3);
+  box(15.05, 0.06, 0.06, YL, 1, -0.12, 6.33); box(0.06, 0.06, 12.05, GR, 8.53, -0.12, 0.3);
 
   // warehouse
   var wh = new THREE.Group(); wh.position.set(-2.2, 0, -1.8); root.add(wh); pop(wh, 0.2, true);
@@ -295,14 +362,14 @@ function startScene(THREE, canvas, opts){
 
   // orange tall panel
   var panel = new THREE.Group(); panel.position.set(0.95, 0, -1.6); root.add(panel); pop(panel, 0.5, true);
-  box(0.22, 3.7, 2.5, OR, 0, 1.85, 0, panel); decal(2.2, 1.1, words(['Packages', 'People', 'Possibilities'], '#fff', 34), 0.12, 2.2, 0, Math.PI / 2, panel);
+  box(0.22, 3.7, 2.5, RD, 0, 1.85, 0, panel); decal(2.2, 1.1, words(['Packages', 'People', 'Possibilities'], '#fff', 34), 0.12, 2.2, 0, Math.PI / 2, panel);
 
   // conveyor: A along +z at x=-1.4 (from the door), B along +x at z=3.2 (to the van)
   var DARK = M(0x34363a), RAIL = M(0xffffff);
   box(1.1, 0.3, 3.5, DARK, -1.4, 0.15, 1.75); box(5.9, 0.3, 1.1, DARK, 1.55, 0.15, 3.2);
   box(0.07, 0.18, 3.5, RAIL, -0.9, 0.34, 1.75); box(0.07, 0.18, 3.5, RAIL, -1.9, 0.34, 1.75);
   box(5.9, 0.18, 0.07, RAIL, 1.55, 0.34, 2.7); box(5.9, 0.18, 0.07, RAIL, 1.55, 0.34, 3.7);
-  box(0.05, 0.05, 3.5, OR, -0.86, 0.45, 1.75); box(5.9, 0.05, 0.05, OR, 1.55, 0.45, 3.74);
+  box(0.05, 0.05, 3.5, YL, -0.86, 0.45, 1.75); box(5.9, 0.05, 0.05, GR, 1.55, 0.45, 3.74);
   var tA = stripes(false), tB = stripes(true); tA.repeat.set(1, 7); tB.repeat.set(12, 1);
   var pA = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 3.5), new THREE.MeshStandardMaterial({map: tA, roughness: 0.8})); pA.rotation.x = -Math.PI / 2; pA.position.set(-1.4, 0.305, 1.75); pA.receiveShadow = true; root.add(pA);
   var pB = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 0.96), new THREE.MeshStandardMaterial({map: tB, roughness: 0.8})); pB.rotation.x = -Math.PI / 2; pB.position.set(1.55, 0.305, 3.2); pB.receiveShadow = true; root.add(pB);
@@ -324,7 +391,7 @@ function startScene(THREE, canvas, opts){
   var cab = rbox(1.05, 1.05, 1.3, 0.24, 0.07, WH); put(cab, 1.2, 0.95, 0, van);
   var glass = M(0x1b1e24, {roughness: 0.15, metalness: 0.4});
   box(0.05, 0.5, 1.05, glass, 1.72, 1.2, 0, van); box(0.6, 0.38, 0.03, glass, 1.15, 1.25, 0.66, van); box(0.6, 0.38, 0.03, glass, 1.15, 1.25, -0.66, van);
-  box(0.12, 0.2, 1.25, M(0x25272b), 1.75, 0.55, 0, van); box(0.04, 0.5, 1.2, OR, -1.52, 1.1, 0, van);
+  box(0.12, 0.2, 1.25, M(0x25272b), 1.75, 0.55, 0, van); box(0.04, 0.5, 1.2, YL, -1.52, 1.1, 0, van);
   var vl = logo('#111'); decal(1.7, 0.85, vl, -0.35, 1.1, 0.67, 0, van); decal(1.7, 0.85, vl, -0.35, 1.1, -0.67, Math.PI, van);
   var wheels = [];
   [[-0.9, 0.64], [-0.9, -0.64], [1.15, 0.64], [1.15, -0.64]].forEach(function(q){ var w = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.3, 20), M(0x1c1d20)); w.rotation.x = Math.PI / 2; w.position.set(q[0], 0.37, q[1]); w.castShadow = true; van.add(w);
@@ -433,7 +500,7 @@ def home():
     l, r = st.columns([2, 1])
     with l:
         hrs = list(range(6, 24, 2))
-        bars = "".join(f'<div class="bar" style="height:{int(rush(h)*100)}%;animation-delay:{.08*k}s"></div>' for k, h in enumerate(hrs))
+        bars = "".join(f'<div class="bar" style="height:{int(rush(h)*100)}%;animation-delay:{.08*k}s;background:linear-gradient(180deg,{COL(rush(h))},{COL(rush(h))}99)"></div>' for k, h in enumerate(hrs))
         card(f'<div class="name">Rush-hour traffic model</div><div class="lbl">Congestion intensity, 6 AM to 10 PM</div><div class="bars">{bars}</div>', "white", .2)
     with r:
         sw = "".join(f'<span class="sw" style="background:{c}"></span>' for c in ["#2563eb", "#14110f", "#22c55e", "#f5b301", "#38bdf8", "#ef4444"])
