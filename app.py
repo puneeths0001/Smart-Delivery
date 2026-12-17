@@ -93,6 +93,116 @@ h1.hero .o {color:#ff6a1a;}
 </style>
 """, unsafe_allow_html=True)
 
+
+# ───────────────────────── Aurora night theme (overrides the styles above) ─────────────────────────
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+@property --ang {syntax:'<angle>'; inherits:false; initial-value:0deg;}
+:root {--ink:#f5f2ff; --mute:#a9a1c7; --o:#ff7a1a; --pk:#ff2e88; --vi:#8b5cf6; --cy:#22d3ee; --lime:#b6ff3b;}
+
+/* ---- base + living background ---- */
+html, body, [class*="css"], .stApp {color:var(--ink) !important;}
+.stApp {background:#07060d !important;}
+.stApp::before {content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(36px);
+ background:
+  radial-gradient(38% 34% at 14% 18%, rgba(255,106,26,.42), transparent 70%),
+  radial-gradient(34% 40% at 86% 14%, rgba(139,92,246,.46), transparent 70%),
+  radial-gradient(40% 38% at 72% 88%, rgba(255,46,136,.34), transparent 70%),
+  radial-gradient(30% 30% at 18% 92%, rgba(34,211,238,.26), transparent 70%) !important;
+ animation:aurora 24s ease-in-out infinite alternate !important;}
+@keyframes aurora {0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)} 50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.12)} 100%{transform:translate3d(5%,-2%,0) rotate(-6deg) scale(1.2)}}
+/* cursor spotlight + film grain */
+.stApp::after {content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(520px circle at var(--mx,72%) var(--my,18%), rgba(255,150,70,.16), transparent 62%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");}
+header {background:transparent !important;}
+.block-container {max-width:1200px;}
+
+/* ---- type ---- */
+h1.hero, .nav-brand, .stat, .stats b, .college, .name, .stMarkdown h2, .stMarkdown h4 {font-family:'Space Grotesk','Inter',sans-serif;}
+h1.hero {color:#fff;letter-spacing:-.045em;filter:drop-shadow(0 0 36px rgba(255,70,120,.28));}
+h1.hero .o {background:linear-gradient(90deg,#ff7a1a,#ff2e88,#8b5cf6,#22d3ee,#ff7a1a);background-size:300% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:rise .9s cubic-bezier(.2,.9,.3,1) both, flow 7s linear infinite;}
+@keyframes flow {to{background-position:300% 0}}
+.eyebrow {color:var(--cy) !important;}
+.lbl, .lead {color:var(--mute) !important;}
+.live {display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;background:var(--cy);animation:ping 1.8s infinite;}
+@keyframes ping {0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)} 100%{box-shadow:0 0 0 14px rgba(34,211,238,0)}}
+.stMarkdown h2 {background:linear-gradient(90deg,#fff 10%,#ffc29a 55%,#ff7fbd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.stMarkdown h4 {color:#fff;}
+.stats div {border-color:rgba(255,255,255,.16) !important;}
+.stats b, .stat {background:linear-gradient(120deg,#fff,#ffb27a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.year {color:var(--lime) !important;}
+
+/* ---- floating glass nav ---- */
+.st-key-nav {background:rgba(16,12,30,.62) !important;border:1px solid rgba(255,255,255,.12) !important;
+ box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 50px rgba(139,92,246,.18), inset 0 1px 0 rgba(255,255,255,.1) !important;}
+.nav-brand {color:#fff;} .nav-brand span {background:linear-gradient(135deg,#ff7a1a,#ff2e88);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.st-key-nav div[role="radiogroup"] label {padding:7px 18px;}
+.st-key-nav div[role="radiogroup"] label::after {display:none;}
+.st-key-nav div[role="radiogroup"] label p {color:var(--mute);transition:color .3s;}
+.st-key-nav div[role="radiogroup"] label:hover p {color:#fff;}
+.st-key-nav div[role="radiogroup"] label:has(input:checked) {background:linear-gradient(135deg,#ff7a1a,#ff2e88 70%,#8b5cf6);box-shadow:0 8px 26px rgba(255,46,136,.5);}
+.st-key-nav div[role="radiogroup"] label:has(input:checked) p {color:#fff;}
+
+/* ---- glass cards with a spinning light-edge on hover ---- */
+.clay {background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02)) !important;border:1px solid rgba(255,255,255,.1) !important;
+ backdrop-filter:blur(16px);color:var(--ink);overflow:hidden;box-shadow:0 22px 56px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1);}
+.clay::before {content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;opacity:0;transition:opacity .4s;
+ background:conic-gradient(from var(--ang),transparent 0 55%,#ff7a1a,#ff2e88,#8b5cf6,#22d3ee,transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.5s linear infinite;}
+@keyframes spin {to{--ang:360deg}}
+.clay:hover {border-color:transparent !important;box-shadow:0 30px 80px rgba(255,70,120,.25), 0 0 0 1px rgba(255,140,80,.25) !important;}
+.clay:hover::before {opacity:1;}
+.clay.c0 {background:radial-gradient(120% 100% at 0% 0%,rgba(255,176,32,.30),transparent 62%),rgba(255,255,255,.04) !important;}
+.clay.c1 {background:radial-gradient(120% 100% at 0% 0%,rgba(34,211,238,.28),transparent 62%),rgba(255,255,255,.04) !important;}
+.clay.c2 {background:radial-gradient(120% 100% at 0% 0%,rgba(255,46,136,.30),transparent 62%),rgba(255,255,255,.04) !important;}
+.clay.c3 {background:radial-gradient(120% 100% at 0% 0%,rgba(255,122,26,.30),transparent 62%),rgba(255,255,255,.04) !important;}
+.clay.c4 {background:radial-gradient(120% 100% at 0% 0%,rgba(182,255,59,.22),transparent 62%),rgba(255,255,255,.04) !important;}
+.tile {background:linear-gradient(135deg,#ff7a1a,#ff2e88 60%,#8b5cf6);box-shadow:0 10px 28px rgba(255,46,136,.5);}
+.bar {background:linear-gradient(180deg,#22d3ee,#8b5cf6 40%,#ff2e88 72%,#ff7a1a);box-shadow:0 0 18px rgba(139,92,246,.45);}
+.sw {border-color:rgba(255,255,255,.25);box-shadow:0 8px 20px rgba(0,0,0,.4);}
+
+/* ---- buttons + quick-route form ---- */
+.stButton>button, .st-key-gs button {background:linear-gradient(120deg,#ff7a1a,#ff2e88 55%,#8b5cf6) !important;background-size:200% 200% !important;
+ animation:flowbg 6s ease infinite;color:#fff !important;box-shadow:0 12px 34px rgba(255,46,136,.4);}
+@keyframes flowbg {0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}}
+.stButton>button:hover {box-shadow:0 18px 44px rgba(255,46,136,.65);}
+.st-key-gs button p::after {color:#fff;}
+[data-testid="stForm"] {background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.14) !important;backdrop-filter:blur(14px);
+ box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 50px rgba(255,106,26,.16);}
+[data-testid="stForm"] button {background:linear-gradient(135deg,#ff7a1a,#ff2e88) !important;box-shadow:0 10px 26px rgba(255,46,136,.55) !important;}
+[data-testid="stExpander"] {background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;}
+
+/* ---- marquee ---- */
+.ticker {overflow:hidden;white-space:nowrap;margin:34px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+.ticker .t {display:inline-flex;animation:marq 34s linear infinite;}
+.ticker:hover .t {animation-play-state:paused;}
+.ticker span {font:700 2.6rem/1.2 'Space Grotesk','Inter',sans-serif;letter-spacing:-.03em;padding-right:34px;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.38);}
+.ticker span.f {-webkit-text-stroke:0;background:linear-gradient(90deg,#ff7a1a,#ff2e88,#8b5cf6);-webkit-background-clip:text;background-clip:text;}
+@keyframes marq {to{transform:translateX(-50%)}}
+
+/* ---- embeds: 3D scene glow, map frame, hidden helper iframe ---- */
+iframe[height="640"] {filter:drop-shadow(0 0 70px rgba(255,90,60,.38));}
+iframe[title*="folium"] {border-radius:26px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55), 0 0 70px rgba(139,92,246,.25);}
+[data-testid="stElementContainer"]:has(iframe[height="0"]) {position:absolute;height:0;overflow:hidden;margin:0;}
+@media (max-width:768px){ .ticker span{font-size:1.7rem} }
+@media (prefers-reduced-motion: reduce){ .stApp::before,.ticker .t,.clay::before,h1.hero .o{animation:none !important} }
+</style>
+""", unsafe_allow_html=True)
+
+TICKER = ('<div class="ticker"><div class="t">' + ('<span>Live traffic routing</span><span class="f">✦</span>'
+          '<span>Multi-drop planner</span><span class="f">✦</span><span>Damage-proof QR</span><span class="f">✦</span>'
+          '<span class="f">Haversine · 2-opt · Levenshtein</span><span>✦</span>') * 2 + '</div></div>')
+
+SPOT_JS = """<script>
+try{var p=window.parent; if(!p.__sdSpot){p.__sdSpot=1; p.addEventListener('pointermove',function(e){
+ var d=p.document.documentElement; d.style.setProperty('--mx',e.clientX+'px'); d.style.setProperty('--my',e.clientY+'px');},{passive:true});}}catch(e){}
+</script>"""
+
 def card(html, cls="white", delay=0):
     st.markdown(f'<div class="clay {cls}" style="animation-delay:{delay}s">{html}</div>', unsafe_allow_html=True)
 
@@ -411,7 +521,7 @@ def home():
         st.session_state.page = "Live Traffic"
     l, r = st.columns([1, 1.3])
     with l:
-        st.markdown('<div class="eyebrow" style="margin-top:34px">Delivering a brighter tomorrow</div>'
+        st.markdown('<div class="eyebrow" style="margin-top:34px"><i class="live"></i>Delivering a brighter tomorrow</div>'
                     '<h1 class="hero"><span class="ln" style="animation-delay:.15s">Send</span><br><span class="ln" style="animation-delay:.3s">Anything.</span><br><span class="ln o" style="animation-delay:.45s">Anywhere.</span></h1>'
                     '<p class="lbl lead" style="font-size:1.05rem;max-width:430px">Fast, reliable and smart delivery - live traffic routing, multi-drop planning and damage-proof QR scanning, all powered by maths.</p>', unsafe_allow_html=True)
         with st.form("quick"):
@@ -422,6 +532,7 @@ def home():
         st.markdown('<div class="stats"><div><b>5</b><span class="lbl">Team members</span></div><div><b>3</b><span class="lbl">Smart modules</span></div><div><b>24/7</b><span class="lbl">Live routing</span></div></div>', unsafe_allow_html=True)
     with r:
         embed(SCENE_HTML, 640)
+    st.markdown(TICKER, unsafe_allow_html=True)
     x, y = st.columns(2)
     with x: card('<div class="college">BGS College of Engineering and Technology</div>', "c3")
     with y: card('<div class="year">🎓 1st Year</div>', "c4", .1)
@@ -482,6 +593,7 @@ def traffic():
     span_lon, span_lat = max(max(lons) - min(lons), 1e-3), max(max(lats) - min(lats), 1e-3)
     zoom = min(math.log2(800 * 360 / (256 * span_lon)), math.log2(450 * 360 * math.cos(math.radians(ctr[0])) / (256 * span_lat)))
     m = folium.Map(location=ctr, zoom_start=max(3, min(16, int(zoom))), tiles=None)
+    folium.TileLayer("CartoDB dark_matter", name="Dark map").add_to(m)
     folium.TileLayer("OpenStreetMap", name="Street map").add_to(m)   # free, no API key
     folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                      attr="Esri, Maxar, Earthstar Geographics", name="Satellite").add_to(m)
@@ -595,4 +707,6 @@ with st.container(key="nav"):
     n2.radio("nav", ["Home", "Live Traffic", "QR Scanner"], key="page", horizontal=True, label_visibility="collapsed")
     n3.button("Ship Now", key="gs", on_click=_ship)
 page = st.session_state.page
+try: components.html(SPOT_JS, height=0)
+except Exception: pass
 {"Home": home, "Live Traffic": traffic, "QR Scanner": qr_tool}[page]()
