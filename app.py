@@ -2,8 +2,9 @@ import math, random, datetime as dt
 import numpy as np, requests, streamlit as st, folium, qrcode, cv2
 from PIL import Image, ImageDraw
 from streamlit_folium import st_folium
+import streamlit.components.v1 as components
 
-st.set_page_config(page_title="Smart Delivery", page_icon="🛵", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Smart Delivery", page_icon="🛵", layout="wide", initial_sidebar_state="collapsed")
 
 # ───────────────────────── Claymorphism styling ─────────────────────────
 st.markdown("""
@@ -54,6 +55,55 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 [data-testid="stForm"] {background:#fff;border-radius:999px;padding:8px 12px;border:1px solid #f0e6dc;box-shadow:0 14px 34px rgba(120,80,40,.12);}
 [data-testid="stForm"] div[data-baseweb="select"]>div {background:transparent;border:0;box-shadow:none;}
 [data-testid="stForm"] button {width:48px;height:48px;padding:0;border-radius:50%;background:#ff6a1a;font-size:1.3rem;box-shadow:0 10px 22px rgba(255,106,26,.45);}
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+.stApp {background:#9fb0a4 !important;}
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] {display:none !important;}
+.block-container {background:#ececee;border:3px solid #fff;border-radius:30px;box-shadow:0 30px 80px rgba(30,50,40,.28);margin:22px auto 40px;padding:1.1rem 2.2rem 2.6rem !important;max-width:1180px;animation:frame .9s cubic-bezier(.2,.9,.3,1) both;}
+@keyframes frame {from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:768px){ .block-container{margin:8px;padding:.8rem 1rem 2rem !important;border-radius:22px;} }
+@keyframes rise {from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pulse {0%{box-shadow:0 0 0 0 rgba(47,143,85,.55)}100%{box-shadow:0 0 0 12px rgba(47,143,85,0)}}
+/* top navigation */
+.nav-brand {font-weight:800;font-size:1.3rem;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;}
+.nav-brand i {width:12px;height:12px;border-radius:4px;background:#111;display:inline-block;transform:rotate(45deg);animation:spin 8s linear infinite;}
+@keyframes spin {to{transform:rotate(405deg)}}
+.st-key-nav div[role="radiogroup"] {justify-content:center;gap:2px;flex-wrap:wrap;}
+.st-key-nav div[role="radiogroup"] label {padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .3s, transform .3s;}
+.st-key-nav div[role="radiogroup"] label:hover {background:#fff;transform:translateY(-2px);}
+.st-key-nav div[role="radiogroup"] label > div:first-child {display:none;}
+.st-key-nav div[role="radiogroup"] label p {font-weight:500;font-size:.95rem;}
+.st-key-nav div[role="radiogroup"] label:has(input:checked) {background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08);}
+.st-key-nav div[role="radiogroup"] label:has(input:checked) p {font-weight:700;}
+.st-key-gs {display:flex;justify-content:flex-end;}
+.st-key-gs button {background:#000 !important;padding:.35rem .45rem .35rem 1.3rem !important;}
+.st-key-gs button p::after {content:"↗";display:inline-flex;width:28px;height:28px;border-radius:50%;background:#fff;color:#000;align-items:center;justify-content:center;margin-left:12px;transition:transform .45s cubic-bezier(.2,.9,.3,1);}
+.st-key-gs button:hover p::after {transform:rotate(45deg) scale(1.1);}
+/* hero */
+.hero-wrap {text-align:center;max-width:880px;margin:34px auto 6px;}
+.badge {display:inline-flex;align-items:center;gap:9px;background:#dfeadb;color:#27482f;padding:7px 18px;border-radius:999px;font-size:.78rem;font-weight:600;animation:rise .8s both;}
+.badge i {width:8px;height:8px;border-radius:50%;background:#2f8f55;animation:pulse 1.8s infinite;}
+.h1x {font-size:clamp(2rem,4.8vw,3.5rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:20px 0 12px;color:#111;}
+.h1x span {display:inline-block;margin:0 .12em;animation:rise .9s cubic-bezier(.2,.9,.3,1) both;}
+.h1x span.g {color:#2f8f55;}
+.sub {color:#444;max-width:560px;margin:0 auto 20px;font-size:1rem;animation:rise 1s .6s both;}
+/* restyle existing pieces: white cards, black + green accents */
+.clay {border-color:#e1e1e4;box-shadow:0 8px 24px rgba(0,0,0,.06);}
+.clay {animation-fill-mode:backwards;}
+.clay:hover {border-color:#2f8f55;box-shadow:0 22px 46px rgba(47,143,85,.2);}
+.tile {background:linear-gradient(135deg,#2b2d31,#000);box-shadow:0 8px 20px rgba(0,0,0,.28);}
+.bar {background:linear-gradient(180deg,#7ccb96,#2f8f55);}
+.year {color:#2f8f55;}
+.stats {justify-content:center;} .stats div {border-color:#cfcfd3;}
+[data-testid="stForm"] {border-color:#e1e1e4;box-shadow:0 14px 34px rgba(0,0,0,.1);}
+[data-testid="stForm"] button {background:#000;box-shadow:0 10px 22px rgba(0,0,0,.3);}
+[data-testid="stForm"] button:hover {background:#2f8f55;}
+iframe {border-radius:22px;}
+@supports (animation-timeline: view()) { .clay {animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%;animation-fill-mode:backwards;} }
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.01s !important;transition-duration:.01s !important;} }
 </style>
 """, unsafe_allow_html=True)
 
@@ -196,27 +246,202 @@ ART = """<svg class="art" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/sv
 <circle cx="462" cy="150" r="30" fill="#6e9a5b"/><rect x="446" y="176" width="34" height="20" rx="4" fill="#fff"/>
 </svg>"""
 
+SCENE_HTML = r"""<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#c{position:absolute;inset:0;width:100%;height:100%;animation:in 1.4s ease both;
+-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 58%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 58%,#000 60%,transparent 100%)}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.av{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);padding:6px 16px 6px 8px;border-radius:999px;font-size:13px;color:#111;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.av span{display:flex;margin-right:10px}
+.av b{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;margin-right:-8px;border:2px solid #fff}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#555}
+</style></head><body><canvas id="c"></canvas><div class="fb" id="fb">3D preview needs WebGL</div>
+<div class="av"><span><b style="background:#111">P</b><b style="background:#2f8f55">M</b><b style="background:#ff7a2f">V</b><b style="background:#4b6cb7">P</b><b style="background:#8e44ad">P</b></span>5 team members</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+function startScene(THREE, canvas, opts){
+  opts = opts || {};
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SP = reduce ? 0.3 : 1;
+  var renderer = new (opts.Renderer || THREE.WebGLRenderer)({canvas: canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(32, 2, 0.1, 100);
+  var root = new THREE.Group(); scene.add(root);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9db89a, 0.95));
+  var sun = new THREE.DirectionalLight(0xffffff, 0.85); sun.position.set(6, 10, 8); scene.add(sun);
+  function M(c){ return new THREE.MeshStandardMaterial({color: c, roughness: 0.9, metalness: 0, flatShading: true}); }
+  function rng(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rand = rng(7);
+  var BASE = -0.5;
+  function hillY(x, z){ return BASE + 0.38 * Math.sqrt(Math.max(0, 25 - x * x - z * z)); }
+
+  // ground, hill, road
+  var ground = new THREE.Mesh(new THREE.CircleGeometry(8.4, 64), M(0xcfe6c9)); ground.rotation.x = -Math.PI / 2; ground.position.y = BASE - 0.01; root.add(ground);
+  var hill = new THREE.Mesh(new THREE.SphereGeometry(5, 40, 18), M(0x6fb05a)); hill.scale.set(1, 0.38, 1); hill.position.y = BASE; root.add(hill);
+  var road = new THREE.Mesh(new THREE.RingGeometry(5.75, 6.65, 64), M(0x585d66)); road.rotation.x = -Math.PI / 2; road.position.y = BASE + 0.005; root.add(road);
+  var line = new THREE.Mesh(new THREE.RingGeometry(6.17, 6.23, 64), M(0xf4f1e6)); line.rotation.x = -Math.PI / 2; line.position.y = BASE + 0.01; root.add(line);
+
+  // houses
+  var houses = [];
+  function house(x, z, wall, roof, ry){
+    var g = new THREE.Group();
+    var b = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.8, 0.9), M(wall)); b.position.y = 0.4; g.add(b);
+    var r = new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.6, 4), M(roof)); r.rotation.y = Math.PI / 4; r.scale.z = 0.85; r.position.y = 1.1; g.add(r);
+    for (var i = -1; i <= 1; i += 2){ var w = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 0.02), M(0xffd36b)); w.position.set(i * 0.3, 0.5, 0.46); g.add(w); }
+    g.position.set(x, hillY(x, z) - 0.05, z); g.rotation.y = ry; root.add(g); houses.push(g); return g;
+  }
+  house(-1.35, 0.5, 0xe9e4d6, 0x7a8590, 0.35);
+  house(0.15, 1.1, 0xd7dbd2, 0x445463, -0.15);
+  house(1.55, 0.2, 0xefe7d3, 0x6a7a84, -0.4);
+
+  // trees
+  var greens = [0x5ba04a, 0x4a9141, 0x6dae55, 0x3f8a45], trees = [];
+  var tg = new THREE.CylinderGeometry(0.04, 0.06, 0.28, 6), cg = new THREE.IcosahedronGeometry(0.34, 1), trunkM = M(0x7a5a3a);
+  function tree(x, y, z, s){
+    var g = new THREE.Group();
+    var t = new THREE.Mesh(tg, trunkM); t.position.y = 0.14; g.add(t);
+    var c = new THREE.Mesh(cg, M(greens[Math.floor(rand() * greens.length)])); c.position.y = 0.55; c.scale.set(1, 1.15, 1); g.add(c);
+    g.position.set(x, y, z); g.scale.setScalar(s); g.userData.ph = rand() * 6.28; root.add(g); trees.push(g);
+  }
+  var n = 0, guard = 0;
+  while (n < 44 && guard++ < 600){
+    var a = rand() * 6.283, r = 1.7 + rand() * 3.0, x = Math.cos(a) * r, z = Math.sin(a) * r, ok = true;
+    for (var i = 0; i < houses.length; i++){ var dx = houses[i].position.x - x, dz = houses[i].position.z - z; if (dx * dx + dz * dz < 1.1) ok = false; }
+    if (ok){ tree(x, hillY(x, z) - 0.04, z, 0.7 + rand() * 0.7); n++; }
+  }
+  for (var k = 0; k < 10; k++){ var a2 = rand() * 6.283, r2 = 7.0 + rand() * 1.0; tree(Math.cos(a2) * r2, BASE, Math.sin(a2) * r2, 0.9 + rand() * 0.6); }
+
+  // wind turbines
+  var rotors = [];
+  function turbine(x, z, h, onHill){
+    var g = new THREE.Group(), white = M(0xf4f6f5);
+    var tw = new THREE.Mesh(new THREE.CylinderGeometry(0.035 * h / 3, 0.075 * h / 3, h, 10), white); tw.position.y = h / 2; g.add(tw);
+    var na = new THREE.Mesh(new THREE.BoxGeometry(0.2 * h / 3, 0.15 * h / 3, 0.3 * h / 3), white); na.position.y = h; g.add(na);
+    var rotor = new THREE.Group(); rotor.position.set(0, h, 0.2 * h / 3); g.add(rotor);
+    for (var i = 0; i < 3; i++){
+      var bg = new THREE.BoxGeometry(0.06 * h / 3, h * 0.36, 0.012); bg.translate(0, h * 0.18, 0);
+      var bl = new THREE.Mesh(bg, white); bl.rotation.z = i * 2.0944; rotor.add(bl);
+    }
+    var hub = new THREE.Mesh(new THREE.SphereGeometry(0.06 * h / 3, 8, 6), white); rotor.add(hub);
+    g.position.set(x, onHill ? hillY(x, z) - 0.05 : BASE, z); root.add(g); rotors.push({r: rotor, s: 0.6 + rand() * 0.8});
+  }
+  turbine(-3.9, -3.2, 4.6); turbine(3.6, -2.6, 4.0); turbine(0.3, -4.6, 5.6); turbine(-6.2, -0.8, 3.6); turbine(6.3, -1.2, 3.4); turbine(2.7, -1.3, 2.3, true);
+
+  // delivery van (front = +z so lookAt works)
+  var van = new THREE.Group();
+  var cargo = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.36, 0.62), M(0xff7a2f)); cargo.position.set(0, 0.26, -0.1); van.add(cargo);
+  var cab = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.28, 0.24), M(0x16181b)); cab.position.set(0, 0.22, 0.33); van.add(cab);
+  var wheels = [];
+  [[-0.19, -0.2], [0.19, -0.2], [-0.19, 0.3], [0.19, 0.3]].forEach(function(p){
+    var w = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.06, 12), M(0x111111)); w.rotation.z = Math.PI / 2; w.position.set(p[0], 0.085, p[1]); van.add(w); wheels.push(w);
+  });
+  van.scale.setScalar(1.25); root.add(van);
+
+  // drone with parcel
+  var drone = new THREE.Group(), props = [];
+  var body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.09, 0.36), M(0x1a1c1f)); drone.add(body);
+  [[-0.26, -0.26], [0.26, -0.26], [-0.26, 0.26], [0.26, 0.26]].forEach(function(p){
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.04), M(0x1a1c1f)); arm.position.set(p[0], 0.04, p[1]); drone.add(arm);
+    var pr = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.05), M(0xdddddd)); pr.position.set(p[0], 0.08, p[1]); drone.add(pr); props.push(pr);
+  });
+  var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.2, 4), M(0x333333)); rope.position.y = -0.14; drone.add(rope);
+  var pkg = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.22), M(0xff7a2f)); pkg.position.y = -0.34; drone.add(pkg);
+  var tape = new THREE.Mesh(new THREE.BoxGeometry(0.225, 0.04, 0.225), M(0xfff1e0)); tape.position.y = -0.34; drone.add(tape);
+  drone.scale.setScalar(1.5); root.add(drone);
+
+  // map pins above the houses
+  var pins = [];
+  houses.forEach(function(h, i){
+    var g = new THREE.Group();
+    var c = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 14), M(0xff5a1f)); c.rotation.x = Math.PI; c.position.y = 0.17; g.add(c);
+    var s = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 10), M(0xff5a1f)); s.position.y = 0.42; g.add(s);
+    var d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), M(0xffffff)); d.position.set(0, 0.42, 0.12); g.add(d);
+    g.position.set(h.position.x, h.position.y + 1.55, h.position.z); g.userData.ph = i * 2; root.add(g); pins.push(g);
+  });
+
+  // clouds
+  var clouds = [];
+  for (var q = 0; q < 6; q++){
+    var cg2 = new THREE.Group(), cm = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 1, transparent: true, opacity: 0.92});
+    for (var j = 0; j < 4; j++){ var sp = new THREE.Mesh(new THREE.SphereGeometry(0.35 + rand() * 0.25, 10, 8), cm); sp.position.set(j * 0.45 - 0.7, rand() * 0.2, rand() * 0.2); cg2.add(sp); }
+    cg2.position.set(-9 + q * 3.4, 5.6 + rand() * 1.8, -3 - rand() * 3); cg2.userData.sp = 0.12 + rand() * 0.12; root.add(cg2); clouds.push(cg2);
+  }
+
+  // sizing + pointer parallax
+  var px = 0, py = 0, cx = 0, cy = 0;
+  function resize(){
+    var w = canvas.clientWidth || 900, h = canvas.clientHeight || 430, a = w / h;
+    renderer.setSize(w, h, false); cam.aspect = a;
+    cam.userData = {d: Math.max(13, Math.min(30, 19 / (0.5735 * a)))}; cam.updateProjectionMatrix();
+  }
+  resize();
+  if (window.addEventListener){
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', function(e){ px = e.clientX / window.innerWidth - 0.5; py = e.clientY / window.innerHeight - 0.5; });
+  }
+
+  var R = 6.2;
+  function tick(t){
+    var s = t * SP, intro = Math.min(1, t / 1.6), e = 1 - Math.pow(1 - intro, 3);
+    root.scale.setScalar(0.55 + 0.45 * e); root.position.y = (1 - e) * -1.5;
+    cx += (px - cx) * 0.05; cy += (py - cy) * 0.05;
+    root.rotation.y = (reduce ? 0 : Math.sin(s * 0.18) * 0.32) + cx * 0.55 + (1 - e) * 0.9;
+    var d = cam.userData.d;
+    cam.position.set(cx * 1.2, 4.2 + d * 0.06 - cy * 1.2, d); cam.lookAt(0, 1.0, 0);
+    rotors.forEach(function(r){ r.r.rotation.z += 0.02 * r.s * SP + 0.012 * SP; });
+    trees.forEach(function(g){ g.rotation.z = Math.sin(s * 1.3 + g.userData.ph) * 0.05; });
+    var a = s * 0.42, nx = Math.cos(a + 0.02) * R, nz = Math.sin(a + 0.02) * R;
+    van.position.set(Math.cos(a) * R, BASE + 0.01 + Math.abs(Math.sin(s * 9)) * 0.012, Math.sin(a) * R); van.lookAt(nx, van.position.y, nz);
+    wheels.forEach(function(w){ w.rotation.x = s * 12; });
+    var da = s * 0.55;
+    drone.position.set(Math.sin(da) * 3.6, 3.0 + Math.sin(s * 1.4) * 0.25, Math.cos(da * 2) * 1.4 + 1.2);
+    drone.rotation.z = Math.cos(da) * -0.14; drone.rotation.x = Math.sin(da * 2) * 0.06; pkg.rotation.y = s * 0.6;
+    props.forEach(function(p){ p.rotation.y += 0.9 * SP; });
+    pins.forEach(function(p){ p.position.y = p.userData.base || (p.userData.base = p.position.y); p.position.y = p.userData.base + Math.sin(s * 2 + p.userData.ph) * 0.1; p.rotation.y = s * 1.2; });
+    clouds.forEach(function(c){ c.position.x += c.userData.sp * 0.016 * SP; if (c.position.x > 10) c.position.x = -10; });
+    renderer.render(scene, cam);
+  }
+  var clock = 0;
+  if (!opts.manual){
+    var last = performance.now();
+    (function loop(now){ clock += Math.min(0.05, (now - last) / 1000); last = now; tick(clock); requestAnimationFrame(loop); })(last);
+  }
+  return {tick: tick};
+}
+
+try { startScene(THREE, document.getElementById('c')); }
+catch (e) { document.getElementById('c').style.display = 'none'; document.getElementById('fb').style.display = 'flex'; }
+</script></body></html>"""
+
+def embed(html, h):
+    """st.iframe is the current way to embed HTML; fall back for older Streamlit versions."""
+    if hasattr(st, "iframe"): st.iframe(html, height=h)
+    else: components.html(html, height=h)
+
 def home():
     names = list(PLACES)
     def go():
         st.session_state.wh = st.session_state.pk or names[0]
         st.session_state.drops = [st.session_state.dl or "Indiranagar"]
         st.session_state.page = "Live Traffic"
-    card('<div class="college">BGS College of Engineering and Technology</div>', "c3")
-    card('<div class="year">🎓 1st Year</div>', "c4", .1)
-    l, r = st.columns([1.05, 1])
-    with l:
-        st.markdown('<div class="eyebrow" style="margin-top:20px">Delivering a brighter tomorrow</div>'
-                    '<h1 class="hero">Send<br>Anything.<br><span>Anywhere.</span></h1>'
-                    '<p class="lbl" style="font-size:1.05rem;max-width:420px">Fast, reliable and smart delivery - live traffic routing, multi-drop planning and damage-proof QR scanning, all powered by maths.</p>', unsafe_allow_html=True)
+    words = [("Your", ""), ("Parcel,", ""), ("Your", ""), ("Route,", ""), ("Your", ""), ("Smart", "g"), ("Delivery", "g")]
+    h1 = "".join(f'<span class="{c}" style="animation-delay:{.25 + .1 * i}s">{w}</span>' for i, (w, c) in enumerate(words))
+    st.markdown('<div class="hero-wrap"><div class="badge"><i></i>Live traffic · Multi-drop routes · Damage-proof QR</div>'
+                f'<h1 class="h1x">{h1}</h1>'
+                '<p class="sub">Fast, reliable and smart delivery - live traffic routing, multi-drop planning and damage-proof QR scanning, all powered by maths.</p></div>', unsafe_allow_html=True)
+    _, mid, _ = st.columns([1, 2.4, 1])
+    with mid:
         with st.form("quick"):
             c1, c2, c3 = st.columns([1, 1, .3])
             c1.selectbox("p", names, index=None, placeholder="📦 Pickup location", key="pk", label_visibility="collapsed")
             c2.selectbox("d", names[1:], index=None, placeholder="Delivery location", key="dl", label_visibility="collapsed")
             c3.form_submit_button("→", on_click=go)
-        st.markdown('<div class="stats"><div><b>5</b><span class="lbl">Team members</span></div><div><b>3</b><span class="lbl">Smart modules</span></div><div><b>24/7</b><span class="lbl">Live routing</span></div></div>', unsafe_allow_html=True)
-    with r:
-        st.markdown(ART, unsafe_allow_html=True)
+    embed(SCENE_HTML, 450)
+    st.markdown('<div class="stats"><div><b>5</b><span class="lbl">Team members</span></div><div><b>3</b><span class="lbl">Smart modules</span></div><div><b>24/7</b><span class="lbl">Live routing</span></div></div>', unsafe_allow_html=True)
+    a, b = st.columns(2)
+    with a: card('<div class="college">BGS College of Engineering and Technology</div>', "c3")
+    with b: card('<div class="year">🎓 1st Year</div>', "c4", .1)
     st.markdown("#### Our Team")
     team = ["PUNEETH S", "MANU G N", "V RAGHUNANDHAN", "PANCHAM GOWDA V R", "PRABHAKAR"]
     for i, (c, n) in enumerate(zip(st.columns(5), team)):
@@ -379,8 +604,12 @@ def qr_tool():
 """)
 
 # ───────────────────────── Navigation ─────────────────────────
-with st.sidebar:
-    st.markdown('<div class="brand">Smart<span> Delivery</span></div>', unsafe_allow_html=True)
-    st.radio("nav", ["Home", "Live Traffic", "QR Scanner"], key="page", label_visibility="collapsed")
-    page = st.session_state.page
+st.session_state.setdefault("page", "Home")
+def _get_started(): st.session_state.page = "Live Traffic"
+with st.container(key="nav"):
+    n1, n2, n3 = st.columns([1.2, 2.8, 1.2], vertical_alignment="center")
+    n1.markdown('<div class="nav-brand"><i></i>Smart Delivery</div>', unsafe_allow_html=True)
+    n2.radio("nav", ["Home", "Live Traffic", "QR Scanner"], key="page", horizontal=True, label_visibility="collapsed")
+    n3.button("Get Started", key="gs", on_click=_get_started)
+page = st.session_state.page
 {"Home": home, "Live Traffic": traffic, "QR Scanner": qr_tool}[page]()
