@@ -109,14 +109,12 @@ st.markdown("""
 @keyframes strip {to{background-position:300% 0}}
 
 /* hero headline: one colour per line */
-h1.hero .ln:nth-of-type(1) {color:var(--rd);}
-h1.hero .ln:nth-of-type(2) {color:#e8a200;}
-h1.hero .ln:nth-of-type(3), h1.hero .o {color:var(--bl);}
+h1.hero, h1.hero .ln, h1.hero .o {color:#14110f !important;}
 .eyebrow {color:var(--gn) !important;font-weight:700;}
 .stats div:nth-child(1) b {color:var(--bl);} .stats div:nth-child(2) b {color:var(--rd);} .stats div:nth-child(3) b {color:var(--gn);}
 .stats div:nth-child(1) {border-color:var(--bl);} .stats div:nth-child(2) {border-color:var(--rd);} .stats div:nth-child(3) {border-color:var(--gn);}
-.stMarkdown h2 {background:linear-gradient(90deg,var(--bl),var(--vi) 40%,var(--rd) 75%,#e8a200);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;}
-.stMarkdown h4 {background:linear-gradient(90deg,var(--rd),#e8a200,var(--gn),var(--bl));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;font-weight:800;}
+.stMarkdown h2 {color:#14110f !important;-webkit-text-fill-color:#14110f;background:none;}
+.stMarkdown h4 {color:#14110f !important;-webkit-text-fill-color:#14110f;background:none;}
 
 /* nav tabs: every tab has its own colour */
 .st-key-nav {border:2px solid transparent !important;background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,var(--bl),var(--rd),var(--yl),var(--gn)) border-box !important;}
@@ -129,7 +127,7 @@ h1.hero .ln:nth-of-type(3), h1.hero .o {color:var(--bl);}
 .st-key-nav div[role="radiogroup"] label:nth-child(1):has(input:checked) {background:var(--bl);box-shadow:0 8px 20px rgba(37,99,235,.45);}
 .st-key-nav div[role="radiogroup"] label:nth-child(2):has(input:checked) {background:var(--rd);box-shadow:0 8px 20px rgba(239,68,68,.45);}
 .st-key-nav div[role="radiogroup"] label:nth-child(3):has(input:checked) {background:var(--gn);box-shadow:0 8px 20px rgba(34,197,94,.45);}
-.nav-brand span {color:var(--rd);}
+.nav-brand, .nav-brand span {color:#14110f;}
 
 /* buttons */
 .stButton>button {background:linear-gradient(120deg,var(--bl),var(--gn)) !important;box-shadow:0 10px 24px rgba(37,99,235,.35);}
@@ -153,8 +151,8 @@ h1.hero .ln:nth-of-type(3), h1.hero .o {color:var(--bl);}
 .c2 .tile {background:linear-gradient(135deg,#ff7a7a,#dc2626);box-shadow:0 8px 20px rgba(239,68,68,.5);}
 .c3 .tile {background:linear-gradient(135deg,#a78bfa,#6d28d9);box-shadow:0 8px 20px rgba(139,92,246,.5);}
 .c4 .tile {background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 8px 20px rgba(34,197,94,.5);}
-.c0 .name {color:#a16207;} .c1 .name {color:#1d4ed8;} .c2 .name {color:#b91c1c;} .c3 .name {color:#6d28d9;} .c4 .name {color:#15803d;}
-.college {background:linear-gradient(90deg,var(--bl),var(--vi),var(--rd));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.name {color:#14110f;}
+.college {color:#14110f;}
 .year {color:#16a34a !important;}
 .sw:nth-child(odd) {box-shadow:0 8px 16px rgba(0,0,0,.14);}
 </style>
