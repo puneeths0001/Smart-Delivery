@@ -1010,7 +1010,8 @@ def qr_tool():
             with cols[i % 4]:
                 st.image(q.make_image().get_image(), caption=f"{code}\n{v['status']}")
     with t2:
-        embed(RIDER_HTML, 290)
+        with st.empty():                       # fixed slot: nothing above the camera shifts or reloads
+            if not ss.get("cam_on"): embed(RIDER_HTML, 290)
         if not ss.parcels:
             st.info("Manager must load codes first."); return
         done = sum(v["status"] != "Pending" for v in ss.parcels.values())
@@ -1018,7 +1019,7 @@ def qr_tool():
         maxd = st.slider("Max damaged characters tolerated", 0, 5, 3)
         if ss.get("cam_on"):   # camera only starts after a click, so the browser can show its permission prompt
             st.button("✖ Close camera", key="cam_off", on_click=lambda: ss.update(cam_on=False))
-            cam = st.camera_input("Scan parcel QR")
+            cam = st.camera_input("Scan parcel QR", key="parcel_cam")
         else:
             st.button("📷 Open camera", key="cam_open", on_click=lambda: ss.update(cam_on=True))
             cam = None
