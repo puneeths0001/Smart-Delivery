@@ -1016,7 +1016,12 @@ def qr_tool():
         done = sum(v["status"] != "Pending" for v in ss.parcels.values())
         st.progress(done / len(ss.parcels), f"{done}/{len(ss.parcels)} delivered")
         maxd = st.slider("Max damaged characters tolerated", 0, 5, 3)
-        cam = st.camera_input("Scan parcel QR")
+        if ss.get("cam_on"):   # camera only starts after a click, so the browser can show its permission prompt
+            st.button("✖ Close camera", key="cam_off", on_click=lambda: ss.update(cam_on=False))
+            cam = st.camera_input("Scan parcel QR")
+        else:
+            st.button("📷 Open camera", key="cam_open", on_click=lambda: ss.update(cam_on=True))
+            cam = None
         up = st.file_uploader("…or upload a photo", type=["png", "jpg", "jpeg"])
         typed = st.text_input("…or type what you can read of the code")
         raw = ""
