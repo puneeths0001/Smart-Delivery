@@ -463,6 +463,120 @@ try { startScene(THREE, document.getElementById('c')); }
 catch (e) { document.getElementById('c').style.display = 'none'; document.getElementById('fb').style.display = 'flex'; }
 </script></body></html>"""
 
+
+# ───────────────────────── Animated panda rider (home page) ─────────────────────────
+def _scene_layers():
+    rng = random.Random(11)
+    pal = ["#cfe0ff", "#dbe8ff", "#ffd9d9", "#fff1c2", "#cff5dc", "#e6dcff"]
+    city, x = "", 0
+    while x < 1200:
+        w = rng.randint(52, 96); w = 1200 - x if 1200 - x < 110 else w
+        h = rng.randint(70, 160); c = rng.choice(pal)
+        city += f'<rect x="{x}" y="{190-h}" width="{w-4}" height="{h}" rx="5" fill="{c}"/>'
+        for wx in range(x + 9, x + w - 16, 15):
+            for wy in range(190 - h + 12, 178, 20):
+                city += f'<rect x="{wx}" y="{wy}" width="7" height="9" rx="2" fill="#fff" opacity=".85"/>'
+        x += w
+    bamboo, x = "", 30
+    while x < 1200:
+        h = rng.randint(150, 210); c = rng.choice(["#4ade80", "#22c55e", "#86efac"])
+        bamboo += f'<rect x="{x}" y="{220-h}" width="10" height="{h}" rx="4" fill="{c}"/>'
+        for ny in range(220 - h + 26, 216, 38):
+            bamboo += f'<rect x="{x-1}" y="{ny}" width="12" height="3" rx="1.5" fill="#15803d" opacity=".55"/>'
+        for k in range(3):
+            ly = 220 - h + 14 + k * 30; d = 1 if k % 2 == 0 else -1
+            bamboo += f'<ellipse cx="{x+5+d*20}" cy="{ly}" rx="22" ry="5" fill="{c}" transform="rotate({-28*d} {x+5+d*20} {ly})"/>'
+        x += rng.randint(95, 170)
+    clouds = ""
+    for cx, cy, sc in [(120, 40, 1), (420, 70, .8), (760, 34, 1.2), (1040, 66, .9)]:
+        clouds += (f'<g transform="translate({cx},{cy}) scale({sc})" fill="#fff" opacity=".92"><circle r="22"/><circle cx="26" cy="6" r="18"/>'
+                   f'<circle cx="-26" cy="8" r="16"/><rect x="-40" y="8" width="84" height="16" rx="8"/></g>')
+    return city, bamboo, clouds
+
+PANDA_HTML = r"""<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Inter,Helvetica,Arial,sans-serif}
+.stage{position:absolute;inset:6px;border-radius:28px;overflow:hidden;border:1px solid #dde6f3;box-shadow:0 12px 34px rgba(40,70,130,.14);
+ background:radial-gradient(circle at 88% 18%,#fff6cf 0 40px,rgba(255,226,120,.45) 41px 90px,transparent 91px),linear-gradient(180deg,#cfe3ff 0%,#eaf3ff 62%,#f7fbff 100%)}
+.layer{position:absolute;left:0;display:flex;width:2400px;will-change:transform}
+.layer svg{flex:none;width:1200px}
+.clouds{top:10px;height:120px;animation:mv 90s linear infinite} .clouds svg{height:120px}
+.city{bottom:60px;height:190px;animation:mv 34s linear infinite} .city svg{height:190px}
+.bamboo{bottom:54px;height:220px;animation:mv 11s linear infinite} .bamboo svg{height:220px}
+@keyframes mv{to{transform:translateX(-1200px)}}
+.walk{position:absolute;left:0;right:0;bottom:50px;height:12px;background:#cdd7e8}
+.road{position:absolute;left:0;right:0;bottom:0;height:52px;background:#2b2c33}
+.road::before{content:"";position:absolute;left:0;right:0;top:24px;height:5px;background:repeating-linear-gradient(90deg,#fff 0 38px,transparent 38px 76px);background-size:76px 5px;animation:dash .42s linear infinite}
+@keyframes dash{to{background-position:-76px 0}}
+.drift{position:absolute;left:calc(50% - 135px);bottom:22px;width:270px;height:234px;animation:drift 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(-90px)}50%{transform:translateX(90px)}}
+.hopper{width:100%;height:100%;cursor:pointer} .hopper.hop{animation:hop .8s cubic-bezier(.3,.8,.4,1)}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-70px) rotate(-14deg)}70%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
+.ride{transform-origin:150px 246px;animation:ride .5s ease-in-out infinite}
+@keyframes ride{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-.8deg)}}
+.pbody{transform-origin:140px 170px;animation:pb .5s ease-in-out infinite .08s} @keyframes pb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .45s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+.ear{transform-box:fill-box;transform-origin:center bottom;animation:ear 1.4s ease-in-out infinite} .ear.r{animation-delay:.3s}
+@keyframes ear{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+.scarf{transform-box:fill-box;transform-origin:right center;animation:fl .35s ease-in-out infinite alternate} @keyframes fl{from{transform:skewY(-5deg) scaleX(1)}to{transform:skewY(6deg) scaleX(1.18)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite} @keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.speed{position:absolute;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#2563eb);opacity:0;animation:sp .7s linear infinite}
+@keyframes sp{0%{transform:translateX(30px);opacity:0}30%{opacity:.8}100%{transform:translateX(-60px);opacity:0}}
+.bubble{position:absolute;top:16px;left:calc(50% + 40px);background:#fff;border-radius:18px;padding:9px 16px;font-weight:700;font-size:14px;color:#14110f;
+ box-shadow:0 10px 26px rgba(40,70,130,.2);border:2px solid #2563eb;animation:flt 3s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:-10px;bottom:10px;border:8px solid transparent;border-right-color:#2563eb;border-left:0}
+.bubble.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1),flt 3s ease-in-out infinite .45s}
+@keyframes flt{0%,100%{margin-top:0}50%{margin-top:-6px}} @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.hint{position:absolute;right:16px;bottom:62px;font-size:12px;font-weight:600;color:#fff;background:rgba(37,99,235,.9);padding:4px 11px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+</style></head><body><div class="stage">
+<div class="layer clouds"><svg viewBox="0 0 1200 120">__CLOUDS__</svg><svg viewBox="0 0 1200 120">__CLOUDS__</svg></div>
+<div class="layer city"><svg viewBox="0 0 1200 190">__CITY__</svg><svg viewBox="0 0 1200 190">__CITY__</svg></div>
+<div class="layer bamboo"><svg viewBox="0 0 1200 220">__BAMBOO__</svg><svg viewBox="0 0 1200 220">__BAMBOO__</svg></div>
+<div class="walk"></div><div class="road"></div>
+<div class="drift"><div class="hopper" id="h">
+<span class="speed" style="left:-30px;top:120px;width:60px"></span><span class="speed" style="left:-10px;top:150px;width:80px;animation-delay:.25s"></span><span class="speed" style="left:-20px;top:182px;width:50px;animation-delay:.5s"></span>
+<svg viewBox="0 0 300 260" width="270" height="234" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="150" cy="250" rx="100" ry="7" fill="rgba(0,0,0,.22)"/>
+<g class="ride">
+ <g transform="translate(88,222)"><g class="wheel"><circle r="22" fill="#25262b"/><circle r="14" fill="#f3f3f3" stroke="#ef4444" stroke-width="5"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#9aa0ab" stroke-width="2"/><line x1="0" y1="-12" x2="0" y2="12" stroke="#9aa0ab" stroke-width="2"/><circle r="3.5" fill="#25262b"/></g></g>
+ <g transform="translate(232,222)"><g class="wheel"><circle r="22" fill="#25262b"/><circle r="14" fill="#f3f3f3" stroke="#ef4444" stroke-width="5"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#9aa0ab" stroke-width="2"/><line x1="0" y1="-12" x2="0" y2="12" stroke="#9aa0ab" stroke-width="2"/><circle r="3.5" fill="#25262b"/></g></g>
+ <path d="M62 216 Q88 186 114 212" fill="none" stroke="#33343a" stroke-width="5" stroke-linecap="round"/>
+ <rect x="78" y="196" width="160" height="12" rx="6" fill="#3a3b42"/><rect x="146" y="208" width="14" height="12" rx="3" fill="#ef4444"/>
+ <path d="M230 202 L206 112" stroke="#4a4b52" stroke-width="8" stroke-linecap="round"/>
+ <path d="M222 214 L232 222" stroke="#4a4b52" stroke-width="6" stroke-linecap="round"/>
+ <line x1="192" y1="112" x2="222" y2="106" stroke="#1c1c20" stroke-width="9" stroke-linecap="round"/>
+ <g class="pbody">
+  <g><rect x="38" y="70" width="84" height="78" rx="10" fill="#d92d2d"/><rect x="38" y="62" width="84" height="16" rx="7" fill="#b61f1f"/>
+  <rect x="54" y="92" width="52" height="30" rx="7" fill="#fff"/><text x="80" y="108" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="13" fill="#2563eb">SD</text><text x="80" y="118" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="7" fill="#14110f">Express</text>
+  <rect x="116" y="84" width="14" height="34" rx="5" fill="#b61f1f"/></g>
+  <path d="M130 168 Q116 186 110 196" fill="none" stroke="#1c1c20" stroke-width="16" stroke-linecap="round"/>
+  <path d="M148 170 Q162 186 172 196" fill="none" stroke="#1c1c20" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="142" cy="140" rx="37" ry="43" fill="#f7f7f7" stroke="#e1e1e1" stroke-width="2"/>
+  <g class="scarf"><path d="M132 112 Q100 104 78 124 Q102 116 130 128 Z" fill="#2563eb"/></g>
+  <path d="M158 126 Q186 130 204 112" fill="none" stroke="#1c1c20" stroke-width="15" stroke-linecap="round"/><circle cx="208" cy="109" r="8" fill="#1c1c20"/>
+  <g>
+   <ellipse class="ear" cx="126" cy="44" rx="13" ry="13" fill="#1c1c20"/><ellipse class="ear r" cx="192" cy="44" rx="13" ry="13" fill="#1c1c20"/>
+   <circle cx="159" cy="80" r="41" fill="#fbfbfb" stroke="#e6e6e6" stroke-width="2"/>
+   <ellipse cx="141" cy="82" rx="14" ry="17" fill="#1c1c20" transform="rotate(18 141 82)"/><ellipse cx="177" cy="82" rx="14" ry="17" fill="#1c1c20" transform="rotate(-18 177 82)"/>
+   <path d="M118 80 L122 80" stroke="#1c1c20" stroke-width="8"/>
+   <rect x="122" y="65" width="74" height="31" rx="15.5" fill="rgba(25,28,45,.88)" stroke="#ef4444" stroke-width="6"/>
+   <g class="blink"><circle cx="147" cy="81" r="7" fill="#fff"/><circle cx="173" cy="81" r="7" fill="#fff"/><circle cx="150" cy="81" r="3.4" fill="#111"/><circle cx="176" cy="81" r="3.4" fill="#111"/></g>
+   <ellipse cx="138" cy="73" rx="8" ry="3" fill="#fff" opacity=".55" transform="rotate(-18 138 73)"/>
+   <ellipse cx="179" cy="102" rx="7" ry="4.5" fill="#1c1c20"/><path d="M172 108 Q179 114 187 107" fill="none" stroke="#1c1c20" stroke-width="2.4" stroke-linecap="round"/>
+   <circle cx="165" cy="106" r="6" fill="#ff7a8a" opacity=".35"/>
+  </g>
+ </g>
+</g></svg></div></div>
+<div class="bubble" id="b">Order picked up! 📦</div><div class="hint">Click the panda!</div>
+</div><script>
+var m=["Order picked up! 📦","On the way 🛵","Almost there…","Delivered in 15 min ✅"],i=0,b=document.getElementById('b'),h=document.getElementById('h');
+function say(t){b.classList.remove('pop');void b.offsetWidth;b.textContent=t;b.classList.add('pop')}
+setInterval(function(){i=(i+1)%m.length;say(m[i])},2600);
+h.addEventListener('click',function(){h.classList.remove('hop');void h.offsetWidth;h.classList.add('hop');say('Beep beep! 🛎️')});
+</script></body></html>"""
+_c, _b, _k = _scene_layers()
+PANDA_HTML = PANDA_HTML.replace("__CITY__", _c).replace("__BAMBOO__", _b).replace("__CLOUDS__", _k)
+
 def embed(html, h):
     """st.iframe is the current way to embed HTML; fall back for older Streamlit versions."""
     if hasattr(st, "iframe"): st.iframe(html, height=h)
@@ -487,6 +601,7 @@ def home():
         st.markdown('<div class="stats"><div><b>5</b><span class="lbl">Team members</span></div><div><b>3</b><span class="lbl">Smart modules</span></div><div><b>24/7</b><span class="lbl">Live routing</span></div></div>', unsafe_allow_html=True)
     with r:
         embed(SCENE_HTML, 640)
+    embed(PANDA_HTML, 320)
     x, y = st.columns(2)
     with x: card('<div class="college">BGS College of Engineering and Technology</div>', "c3")
     with y: card('<div class="year">🎓 1st Year</div>', "c4", .1)
